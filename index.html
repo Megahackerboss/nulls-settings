@@ -1765,16 +1765,20 @@
       };
 
       // Main Action Button (Generate Protocol Link)
+      // Główny przycisk: Bezpośrednie uruchomienie Null's Brawl w WebView
       document.getElementById("applyGameBtn").onclick = () => {
         const link = createBattleSettingsLink();
-        navigator.clipboard.writeText(link).catch(() => {});
-        showToast(I18N[currentLang].copiedToast);
+        
+        // 1. Bezpośrednie przejście do protokołu gry
+        window.location.href = link;
 
-        if (appSettings.directLaunch) {
-          setTimeout(() => {
-            window.location.href = link;
-          }, 300);
-        }
+        // 2. Fallback dla specyficznych silników WebView (np. gdy window.location jest blokowane)
+        const a = document.createElement("a");
+        a.href = link;
+        a.style.display = "none";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
       };
 
       // Close modal on backdrop click
