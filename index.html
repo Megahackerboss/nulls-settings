@@ -602,7 +602,49 @@
         width: 30px;
         height: 30px;
         font-size: 1rem;
-      }
+      },
+      /* Filtry i akcje masowe brawlerów */
+    .brawler-toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .brawler-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .action-chip {
+      background: var(--input-bg);
+      border: 1px solid var(--input-border);
+      color: var(--text-main);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .action-chip:active {
+      transform: scale(0.95);
+      border-color: var(--primary);
+    }
+    .action-chip.highlight {
+      background: rgba(2, 132, 199, 0.25);
+      border-color: var(--primary);
+      color: var(--changed-val);
+    }
+    .category-chips {
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .category-chips::-webkit-scrollbar {
+      display: none;
+    }
     }
   </style>
 </head>
@@ -687,14 +729,37 @@
   </div>
 
   <!-- MODAL: Brawlers Ban List (BrawlAPI) -->
+  <!-- MODAL: Brawlers Ban List (BrawlAPI) -->
   <div class="modal-backdrop" id="brawlersModal">
-    <div class="modal-box" style="max-width: 600px;">
+    <div class="modal-box" style="max-width: 650px;">
       <div class="modal-header">
         <h3 data-i18n="bannedModalTitle">Zablokuj Zadymiarzy</h3>
         <button class="modal-close" onclick="closeModal('brawlersModal')">&times;</button>
       </div>
       <div class="modal-body">
-        <input type="text" id="brawlerSearchInput" class="brawler-search" placeholder="Szukaj zadymiarza..." oninput="filterBrawlers()" />
+        <div class="brawler-toolbar">
+          <!-- Szukajka i sortowanie -->
+          <div style="display: flex; gap: 8px;">
+            <input type="text" id="brawlerSearchInput" class="brawler-search" placeholder="Szukaj zadymiarza..." oninput="renderBrawlersModal()" />
+            <select id="brawlerSortSelect" class="brawler-search" style="width: auto; cursor: pointer;" onchange="renderBrawlersModal()">
+              <option value="name_asc">A-Z</option>
+              <option value="name_desc">Z-A</option>
+              <option value="rarity">Rzadkość</option>
+              <option value="id">ID</option>
+            </select>
+          </div>
+
+          <!-- Szybkie akcje -->
+          <div class="brawler-actions">
+            <button class="action-chip highlight" onclick="invertBannedBrawlers()">⇄ Odwróć zaznaczenie</button>
+            <button class="action-chip" onclick="banAllBrawlers()">Zablokuj wszystkich</button>
+            <button class="action-chip" onclick="unbanAllBrawlers()">Odblokuj wszystkich</button>
+          </div>
+
+          <!-- Filtr Rzadkości -->
+          <div class="category-chips" id="rarityChips"></div>
+        </div>
+
         <div class="brawlers-list" id="brawlersList">
           <div style="grid-column: 1/-1; text-align: center; color: var(--text-muted); padding: 20px;">Ładowanie postaci z BrawlAPI...</div>
         </div>
@@ -720,15 +785,15 @@
         <h4 style="margin-top: 10px;" data-i18n="defaultPresets">Domyślne szablony:</h4>
         <div id="defaultPresetsList" style="display: flex; flex-direction: column; gap: 6px;"></div>
 
-        <h4 style="margin-top: 10px;" data-i18n="importExport">Import / Eksport:</h4>
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
-          <button class="tool-btn" onclick="exportProfileBase64()" data-i18n="copyBase64">Kopiuj Base64</button>
-          <button class="tool-btn" onclick="importProfileBase64()" data-i18n="importBase64">Import Base64</button>
-          <button class="tool-btn" onclick="exportProfileJson()" data-i18n="exportJson">Eksportuj do .JSON</button>
-          <label class="tool-btn" style="cursor: pointer; justify-content: center;">
-            <span data-i18n="importJson">Wgraj .JSON</span>
-            <input type="file" id="jsonFileInput" accept=".json" style="display: none;" onchange="importProfileJson(event)" />
-          </label>
+        <h4 style="margin-top: 10px;">Eksport do kodu i schowka:</h4>
+        <div style="display: grid; grid-template-columns: 1fr; gap: 8px;">
+          <button class="tool-btn" style="justify-content: center; background: rgba(16, 185, 129, 0.15); border-color: var(--success); color: var(--success);" onclick="exportAsCodePreset()">
+            📋 Kopiuj gotowy kod do DEFAULT_PRESETS
+          </button>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+            <button class="tool-btn" style="justify-content: center;" onclick="exportProfileBase64()">Kopiuj Base64</button>
+            <button class="tool-btn" style="justify-content: center;" onclick="importProfileBase64()">Wklej Base64</button>
+          </div>
         </div>
       </div>
     </div>
@@ -1162,7 +1227,8 @@
     /* ==========================================================
        3. STATE MANAGEMENT
     ========================================================== */
-    let currentLang = localStorage.getItem("nb_lang") || "pl";
+    let currentLang = localStorage.getItem("nb_lang") || "en";
+    let selectedRarityFilter = "ALL";
     let currentTheme = localStorage.getItem("nb_theme") || "dark";
     let appSettings = JSON.parse(localStorage.getItem("nb_settings")) || {
       showSliders: false,
@@ -1171,9 +1237,9 @@
       directLaunch: false
     };
 
-    let favorites = JSON.parse(localStorage.getItem("nb_favs")) || ["hitPointsLevel", "movementSpeed", "reloadSpeed", "disablePoison"];
+    let favorites = JSON.parse(localStorage.getItem("nb_favs")) || ["hitPointsLevel"];
     let customProfiles = JSON.parse(localStorage.getItem("nb_custom_profiles")) || [];
-    let currentProfileName = "Domyślny";
+    let currentProfileName = "Default";
 
     // Current Room State
     let currentValues = {};
@@ -1202,8 +1268,12 @@
           brawlersApiData = data.list.map(b => ({
             id: b.id,
             name: b.name,
-            avatar: b.imageUrl || (b.avatar ? b.avatar.imageUrl : "")
+            avatar: b.imageUrl || (b.avatar ? b.avatar.imageUrl : ""),
+            rarity: b.rarity ? b.rarity.name : "Inne",
+            rarityId: b.rarity ? b.rarity.id : 0,
+            className: b.class ? b.class.name : "Inne"
           }));
+          renderRarityChips();
           renderBrawlersModal();
         }
       } catch (err) {
@@ -1566,20 +1636,34 @@
     /* ==========================================================
        8. BRAWLERS MODAL (BAN / DISALLOW)
     ========================================================== */
-    function renderBrawlersModal() {
+     function renderBrawlersModal() {
       const container = document.getElementById("brawlersList");
       container.innerHTML = "";
 
       if (brawlersApiData.length === 0) {
-        container.innerHTML = `<div style="grid-column: 1/-1; text-align: center; color: var(--text-muted);">Brak danych lub tryb offline.</div>`;
+        container.innerHTML = `<div style="grid-column: 1/-1; text-align: center; color: var(--text-muted);">Brak danych postaci.</div>`;
         return;
       }
 
       const q = (document.getElementById("brawlerSearchInput").value || "").toLowerCase();
+      const sortType = document.getElementById("brawlerSortSelect") ? document.getElementById("brawlerSortSelect").value : "name_asc";
 
-      brawlersApiData.forEach(brawler => {
-        if (q && !brawler.name.toLowerCase().includes(q)) return;
+      let filtered = brawlersApiData.filter(brawler => {
+        const matchesQuery = !q || brawler.name.toLowerCase().includes(q);
+        const matchesRarity = selectedRarityFilter === "ALL" || brawler.rarity === selectedRarityFilter;
+        return matchesQuery && matchesRarity;
+      });
 
+      // Sortowanie
+      filtered.sort((a, b) => {
+        if (sortType === "name_asc") return a.name.localeCompare(b.name);
+        if (sortType === "name_desc") return b.name.localeCompare(a.name);
+        if (sortType === "rarity") return (b.rarityId || 0) - (a.rarityId || 0);
+        if (sortType === "id") return a.id - b.id;
+        return 0;
+      });
+
+      filtered.forEach(brawler => {
         const isBanned = bannedBrawlers.includes(brawler.id);
         const card = document.createElement("div");
         card.className = `brawler-card ${isBanned ? 'banned' : ''}`;
@@ -1596,6 +1680,61 @@
         card.appendChild(img);
         card.appendChild(name);
         container.appendChild(card);
+      });
+    }
+    function invertBannedBrawlers() {
+      const allIds = brawlersApiData.map(b => b.id);
+      bannedBrawlers = allIds.filter(id => !bannedBrawlers.includes(id));
+      renderBrawlersModal();
+      document.getElementById("bannedCount").textContent = bannedBrawlers.length;
+      showToast("Odwrócono zaznaczenie zadymiarzy!");
+    }
+    function banAllBrawlers() {
+      // Jeśli wybrany jest filtr rzadkości, banuje tylko aktualnie widoczne
+      const targetList = selectedRarityFilter === "ALL" 
+        ? brawlersApiData 
+        : brawlersApiData.filter(b => b.rarity === selectedRarityFilter);
+        
+      targetList.forEach(b => {
+        if (!bannedBrawlers.includes(b.id)) bannedBrawlers.push(b.id);
+      });
+      renderBrawlersModal();
+      document.getElementById("bannedCount").textContent = bannedBrawlers.length;
+    }
+
+    function unbanAllBrawlers() {
+      if (selectedRarityFilter === "ALL") {
+        bannedBrawlers = [];
+      } else {
+        const targetIds = brawlersApiData.filter(b => b.rarity === selectedRarityFilter).map(b => b.id);
+        bannedBrawlers = bannedBrawlers.filter(id => !targetIds.includes(id));
+      }
+      renderBrawlersModal();
+      document.getElementById("bannedCount").textContent = bannedBrawlers.length;
+    }
+    function exportAsCodePreset() {
+      // Pobieramy tylko te parametry, które różnią się od domyślnych, by kod był super czysty
+      const changedValues = {};
+      CONFIG_SCHEMA.forEach(opt => {
+        if (currentValues[opt.id] !== undefined && currentValues[opt.id] !== opt.def) {
+          changedValues[opt.id] = currentValues[opt.id];
+        }
+      });
+
+      const presetObj = {
+        name: currentProfileName || "Własny Preset",
+        desc: "Opis konfiguracji bitwy...",
+        values: changedValues,
+        banned: bannedBrawlers
+      };
+
+      const formattedCode = JSON.stringify(presetObj, null, 2);
+      
+      navigator.clipboard.writeText(formattedCode).then(() => {
+        showToast("Skopiowano kod! Wklej go do DEFAULT_PRESETS w kodzie.");
+      }).catch(() => {
+        // Fallback
+        prompt("Skopiuj ręcznie poniższy kod profilu:", formattedCode);
       });
     }
 
@@ -1836,6 +1975,25 @@
       toast.textContent = msg;
       toast.classList.add("show");
       setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+    function renderRarityChips() {
+      const container = document.getElementById("rarityChips");
+      if (!container) return;
+      
+      const rarities = ["ALL", ...new Set(brawlersApiData.map(b => b.rarity).filter(Boolean))];
+      container.innerHTML = "";
+
+      rarities.forEach(r => {
+        const chip = document.createElement("button");
+        chip.className = `action-chip ${selectedRarityFilter === r ? 'highlight' : ''}`;
+        chip.textContent = r === "ALL" ? "Wszystkie rzadkości" : r;
+        chip.onclick = () => {
+          selectedRarityFilter = r;
+          renderRarityChips();
+          renderBrawlersModal();
+        };
+        container.appendChild(chip);
+      });
     }
 
     /* ==========================================================
