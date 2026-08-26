@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Null's Brawl - Battle Room Configurator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div id="toast" class="toast">Skopiowano link do gry!</div>
+
+  <div class="app-container">
+    <!-- Header Bar -->
+    <header class="header-bar">
+      <div class="app-title-group">
+        <h1 data-i18n="appTitle">Null's Battle Room</h1>
+        <p data-i18n="appSubtitle">Dostosuj zaawansowane parametry bitwy i generuj link pokoju</p>
+      </div>
+      <div class="quick-tools">
+        <button class="tool-btn" id="langToggleBtn" title="Language">🌐 <span id="currentLang">PL</span></button>
+        <button class="tool-btn" id="themeToggleBtn" title="Theme">🌙</button>
+        <button class="tool-btn" id="openSettingsModalBtn" title="Settings">⚙️</button>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs (Przełącznik Zakładek) -->
+    <nav class="main-tab-nav">
+      <button class="tab-btn active" id="tabBtnConfig">⚙️ Parametry Pokoju</button>
+      <button class="tab-btn" id="tabBtnScripts">📜 Skrypty Lua</button>
+    </nav>
+
+    <!-- VIEW 1: Battle Room Configurator -->
+    <div id="configuratorView" class="tab-content active">
+      <div class="profile-bar">
+        <div class="profile-info">
+          <span data-i18n="profile">Profil:</span>
+          <span class="badge" id="currentProfileName">Domyślny</span>
+        </div>
+        <div class="profile-actions">
+          <button class="tool-btn" id="openProfilesModalBtn" data-i18n="manageProfiles">Profile</button>
+          <button class="tool-btn" id="resetCurrentBtn" title="Przywróć domyślne">↺</button>
+        </div>
+      </div>
+      <div id="sectionsContainer"></div>
+    </div>
+
+    <!-- VIEW 2: Lua Scripts Library -->
+    <div id="scriptsView" class="tab-content">
+      <div class="brawler-toolbar scripts-toolbar">
+        <div class="toolbar-search-row">
+          <div class="search-input-wrap">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="scriptSearchInput" class="brawler-search-input" placeholder="Szukaj skryptu Lua..." />
+          </div>
+        </div>
+        <div class="category-pills-container" id="scriptCategoryChips"></div>
+      </div>
+      
+      <div class="scripts-grid" id="scriptsListContainer"></div>
+    </div>
+  </div>
+
+  <!-- Bottom Floating Bar (Dla parametrów bitwy) -->
+  <div class="bottom-bar" id="bottomActionRoomBar">
+    <div class="bottom-bar-inner">
+      <button class="btn-apply" id="applyGameBtn">
+        <span>⚡</span> <span data-i18n="applyInGame">URUCHOM W GRZE</span>
+      </button>
+      <button class="btn-banned" id="bannedModalOpenBtn">
+        <span data-i18n="bannedBrawlers">ZABLOKOWANI BRAWLERZY</span> (<span id="bannedCount">0</span>)
+      </button>
+    </div>
+  </div>
+
+  <!-- Modals -->
+  <!-- Numpad Modal -->
+  <div class="modal-backdrop" id="numpadModal">
+    <div class="modal-box modal-box-sm">
+      <div class="modal-header">
+        <h3 id="numpadTitle">Wprowadź wartość</h3>
+        <button class="modal-close" data-close="numpadModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="numpad-screen" id="numpadScreen">0</div>
+        <div class="numpad-grid">
+          <button class="num-btn" data-key="1">1</button>
+          <button class="num-btn" data-key="2">2</button>
+          <button class="num-btn" data-key="3">3</button>
+          <button class="num-btn" data-key="4">4</button>
+          <button class="num-btn" data-key="5">5</button>
+          <button class="num-btn" data-key="6">6</button>
+          <button class="num-btn" data-key="7">7</button>
+          <button class="num-btn" data-key="8">8</button>
+          <button class="num-btn" data-key="9">9</button>
+          <button class="num-btn action" id="numpadToggleSignBtn">+/-</button>
+          <button class="num-btn" data-key="0">0</button>
+          <button class="num-btn action" id="numpadBackspaceBtn">⌫</button>
+        </div>
+        <div class="quick-preset-btns">
+          <button class="tool-btn flex-center" id="numpadMinBtn" data-i18n="minVal">MIN</button>
+          <button class="tool-btn flex-center" id="numpadDefBtn" data-i18n="defVal">DEFAULT</button>
+          <button class="tool-btn flex-center" id="numpadMaxBtn" data-i18n="maxVal">MAX</button>
+        </div>
+        <button class="btn-apply btn-numpad-submit" id="numpadSubmitBtn" data-i18n="confirm">Zatwierdź</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Brawlers Ban Modal -->
+  <div class="modal-backdrop" id="brawlersModal">
+    <div class="modal-box modal-box-lg">
+      <div class="modal-header">
+        <h3 data-i18n="bannedModalTitle">Zablokuj Zadymiarzy</h3>
+        <button class="modal-close" data-close="brawlersModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="brawler-toolbar">
+          <div class="toolbar-search-row">
+            <div class="search-input-wrap">
+              <span class="search-icon">🔍</span>
+              <input type="text" id="brawlerSearchInput" class="brawler-search-input" placeholder="Szukaj zadymiarza..." />
+            </div>
+            <select id="brawlerSortSelect" class="brawler-sort-select">
+              <option value="name_asc">Nazwa: A-Z</option>
+              <option value="name_desc">Nazwa: Z-A</option>
+              <option value="rarity">Rzadkość</option>
+              <option value="id">ID</option>
+            </select>
+          </div>
+
+          <div class="brawler-actions-bar">
+            <button class="action-btn highlight" id="btnInvertBans">⇄ Odwróć wybór</button>
+            <button class="action-btn" id="btnBanAll">Zablokuj widocznych</button>
+            <button class="action-btn" id="btnUnbanAll">Odblokuj widocznych</button>
+          </div>
+
+          <div class="category-pills-container" id="rarityChips"></div>
+        </div>
+
+        <div class="brawlers-list" id="brawlersList">
+          <div class="loading-state">Ładowanie postaci z BrawlAPI...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Profiles Modal -->
+  <div class="modal-backdrop" id="profilesModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 data-i18n="profileManager">Profile i Presety</h3>
+        <button class="modal-close" data-close="profilesModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="save-profile-input-group">
+          <input type="text" id="newProfileName" class="modal-input" placeholder="Nazwa nowego profilu..." />
+          <button class="tool-btn" id="saveNewProfileBtn" data-i18n="save">Zapisz</button>
+        </div>
+        <h4 class="modal-section-subtitle" data-i18n="savedProfiles">Twoje profile:</h4>
+        <div id="customProfilesList" class="profiles-list-scroll"></div>
+        
+        <h4 class="modal-section-subtitle" data-i18n="defaultPresets">Domyślne szablony:</h4>
+        <div id="defaultPresetsList" class="profiles-list-scroll"></div>
+
+        <h4 class="modal-section-subtitle">Import i Eksport:</h4>
+        <div class="export-actions-grid">
+          <div class="dual-btn-group">
+            <button class="tool-btn flex-center" id="exportBase64Btn">Kopiuj kod Base64</button>
+            <button class="tool-btn flex-center" id="importBase64Btn">Wklej kod Base64</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div class="modal-backdrop" id="appSettingsModal">
+    <div class="modal-box modal-box-xs">
+      <div class="modal-header">
+        <h3 data-i18n="viewSettings">Ustawienia Widoku</h3>
+        <button class="modal-close" data-close="appSettingsModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <label class="param-row toggle-row">
+          <span class="param-label" data-i18n="showSliders">Pokaż suwaki</span>
+          <input type="checkbox" id="toggleSlidersCheck" class="custom-checkbox" />
+        </label>
+        <label class="param-row toggle-row">
+          <span class="param-label" data-i18n="sortFavorites">Przypnij ulubione na górze</span>
+          <input type="checkbox" id="sortFavsCheck" class="custom-checkbox" />
+        </label>
+        <label class="param-row toggle-row">
+          <span class="param-label" data-i18n="showFavStars">Pokaż gwiazdki ulubionych</span>
+          <input type="checkbox" id="showFavStarsCheck" class="custom-checkbox" />
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Info Modal -->
+  <div class="modal-backdrop" id="infoModal">
+    <div class="modal-box modal-box-xs">
+      <div class="modal-header">
+        <h3 id="infoModalTitle">Opis</h3>
+        <button class="modal-close" data-close="infoModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p id="infoModalText" class="info-description-text"></p>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
