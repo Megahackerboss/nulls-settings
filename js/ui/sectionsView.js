@@ -1,7 +1,7 @@
 import { CONFIG_SCHEMA } from "../config/schema.js";
 import { I18N } from "../config/i18n.js";
 import { state } from "../state.js";
-import { openModal } from "./modals.js";
+import { openModal, closeModal } from "./modals.js";
 
 let numpadTargetItem = null;
 let numpadCurrentString = "0";
@@ -42,7 +42,7 @@ export function renderSections() {
       const isFav = state.favorites.includes(item.id);
       const isMod = state.currentValues[item.id] !== item.def;
 
-      // Left column
+      // Left side
       const left = document.createElement("div");
       left.className = "param-left";
 
@@ -81,7 +81,6 @@ export function renderSections() {
         slider.step = item.step;
         slider.value = state.currentValues[item.id];
         
-        // Płynna obsługa zdarzenia 'input' (przeciąganie palcem/myszą)
         slider.addEventListener("input", (e) => {
           updateVal(item.id, parseInt(e.target.value, 10));
         });
@@ -170,6 +169,9 @@ export function formatDisplayVal(item, val) {
   return `${val}`;
 }
 
+/**
+ * Naprawiona funkcja updateVal dla liczb i flag logicznych (Yes/No)
+ */
 export function updateVal(id, newVal) {
   const item = CONFIG_SCHEMA.find(x => x.id === id);
   if (!item) return;
@@ -179,17 +181,26 @@ export function updateVal(id, newVal) {
   }
   state.currentValues[id] = newVal;
 
-  // Zaktualizuj suwak i widok bez utraty fokusu na dotyku
   const row = document.getElementById(`row_${id}`);
   if (row) {
-    const slider = row.querySelector('input[type="range"]');
-    if (slider && parseInt(slider.value, 10) !== newVal) {
-      slider.value = newVal;
-    }
-    const valEl = document.getElementById(`val_${id}`);
-    if (valEl) {
-      valEl.textContent = formatDisplayVal(item, newVal);
-      valEl.classList.toggle("modified", newVal !== item.def);
+    if (item.type === "number") {
+      const slider = row.querySelector('input[type="range"]');
+      if (slider && parseInt(slider.value, 10) !== newVal) {
+        slider.value = newVal;
+      }
+      const valEl = document.getElementById(`val_${id}`);
+      if (valEl) {
+        valEl.textContent = formatDisplayVal(item, newVal);
+        valEl.classList.toggle("modified", newVal !== item.def);
+      }
+    } else if (item.type === "bool") {
+      // Prawidłowa aktualizacja stylów przycisków No / Yes
+      const noBtn = row.querySelector(".switch-opt.no");
+      const yesBtn = row.querySelector(".switch-opt.yes");
+      if (noBtn && yesBtn) {
+        noBtn.classList.toggle("active", !newVal);
+        yesBtn.classList.toggle("active", !!newVal);
+      }
     }
   }
 }
@@ -218,7 +229,6 @@ function showInfoModal(item) {
   openModal("infoModal");
 }
 
-// Numpad Controller Logic
 export function openNumpad(item) {
   numpadTargetItem = item;
   numpadCurrentString = String(state.currentValues[item.id] ?? item.def);

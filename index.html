@@ -50,11 +50,40 @@
 
     <!-- VIEW 2: Lua Scripts Library -->
     <div id="scriptsView" class="tab-content">
+      
+      <!-- Panel ręcznego wpisania UUID -->
+      <div class="custom-uuid-card">
+        <div class="custom-uuid-header">
+          <span class="custom-uuid-icon">⚡</span>
+          <div>
+            <h3 style="font-family: var(--font-display); font-size: 1.05rem;">Uruchom własny skrypt przez UUID</h3>
+            <p style="font-size: 0.78rem; color: var(--text-muted);">Wklej UUID skryptu ze strony donutquine.dev</p>
+          </div>
+        </div>
+        <div class="custom-uuid-body">
+          <input 
+            type="text" 
+            id="manualScriptUuidInput" 
+            class="brawler-search-input" 
+            placeholder="np. 01a03404-3e5e-73d2-a86e-c46d7df19553" 
+          />
+          <div class="custom-uuid-actions">
+            <button class="btn-apply flex-center" style="padding: 10px; font-size: 0.92rem;" id="manualScriptLaunchBtn">
+              🚀 Uruchom w grze
+            </button>
+            <button class="tool-btn flex-center" style="padding: 10px;" id="manualScriptCopyBtn">
+              📋 Kopiuj link
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filtry i szukajka skryptów -->
       <div class="brawler-toolbar scripts-toolbar">
         <div class="toolbar-search-row">
           <div class="search-input-wrap">
             <span class="search-icon">🔍</span>
-            <input type="text" id="scriptSearchInput" class="brawler-search-input" placeholder="Szukaj skryptu Lua..." />
+            <input type="text" id="scriptSearchInput" class="brawler-search-input" placeholder="Szukaj w gotowych skryptach..." />
           </div>
         </div>
         <div class="category-pills-container" id="scriptCategoryChips"></div>
@@ -62,7 +91,6 @@
       
       <div class="scripts-grid" id="scriptsListContainer"></div>
     </div>
-  </div>
 
   <!-- Bottom Floating Bar (Dla parametrów bitwy) -->
   <div class="bottom-bar" id="bottomActionRoomBar">
