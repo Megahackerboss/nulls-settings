@@ -161,25 +161,25 @@ export const DEFAULT_SCRIPTS = [
   {
     id: "mine-lilmuff1",
     name: "Mine",
-    categories: ["fun", "cursed"],
+    categories: ["cursed"],
     author: "lilmuff1",
-    desc: "Mine mechanics script.",
+    desc: "Bo mine in full map.",
     uuid: "01a029da-3b65-7580-8001-1d72e7fe002b"
   },
   {
     id: "raidboss-lilmuff1",
-    name: "RaidBoss",
-    categories: ["robots", "minigame"],
+    name: "Kenji boss",
+    categories: ["robots", "crash"],
     author: "lilmuff1",
-    desc: "Custom Raid Boss fight mechanics.",
+    desc: "Spawn katana kenji boss, but crash when he attack.",
     uuid: "01a02a1b-f394-76ee-ae40-15ec1695773d"
   },
   {
     id: "orb-spawner",
-    name: "OrbSpawner",
-    categories: ["fun"],
+    name: "Gem spawner",
+    categories: ["cursed","crash"],
     author: "lilmuff1",
-    desc: "Spawns orbs in game.",
+    desc: "Spawn gemspawner in full map. Warning: can crash if so much gems.",
     uuid: "01a02ad6-9072-7376-87fd-7c8449d583bb"
   },
   {
@@ -200,26 +200,26 @@ export const DEFAULT_SCRIPTS = [
   },
   {
     id: "megaboss-warning-360",
-    name: "MegaBossWarning360 on death",
-    categories: ["robots", "cursed"],
+    name: "Red blask",
+    categories: ["cursed"],
     author: "lilmuff1",
-    desc: "Triggers Mega Boss warning effect on death in a 360 pattern.",
+    desc: "Red blask.",
     uuid: "01a024c2-9bde-70eb-8fdf-ff26d46e5cbf"
   },
   {
     id: "characters-gallery",
     name: "Characters Gallery",
-    categories: ["fun"],
+    categories: ["cursed"],
     author: "lilmuff1",
     desc: "Showcase / Gallery of characters.",
     uuid: "01a0258d-036f-7adf-b7a6-c950b73fd25c"
   },
   {
     id: "springboard-up-fullmap",
-    name: "SpringBoardUp full map",
+    name: "Jumppad full map",
     categories: ["fun", "cursed"],
     author: "lilmuff1",
-    desc: "Springboards across the entire map.",
+    desc: "Jumppad.",
     uuid: "01a029bb-ca43-7623-b234-3114d5bc9642"
   },
   {
@@ -233,7 +233,7 @@ export const DEFAULT_SCRIPTS = [
   {
     id: "items-gallery",
     name: "items gallery",
-    categories: ["fun"],
+    categories: ["cursed","crash"],
     author: "lilmuff1",
     desc: "Showcase gallery of items.",
     uuid: "01a0264a-0635-7193-87ba-ce4e9b2d6d13"
@@ -241,7 +241,7 @@ export const DEFAULT_SCRIPTS = [
   {
     id: "all-blocks-test",
     name: "all blocks test",
-    categories: ["fun"],
+    categories: ["cursed"],
     author: "lilmuff1",
     desc: "Test script showcasing all block types.",
     uuid: "01a023c9-5fe8-7dc6-99f4-d971bbc04449"
@@ -257,7 +257,7 @@ export const DEFAULT_SCRIPTS = [
   {
     id: "area-effects-gallery",
     name: "area effects gallery",
-    categories: ["fun"],
+    categories: ["cursed"],
     author: "lilmuff1",
     desc: "Showcase of area of effect visual markers and triggers.",
     uuid: "01a02436-130c-7e9b-9289-babbed97a913"
@@ -265,7 +265,7 @@ export const DEFAULT_SCRIPTS = [
   {
     id: "meeple-wall-default",
     name: "MeepleWallDefault",
-    categories: ["fun"],
+    categories: ["cursed"],
     author: "lilmuff1",
     desc: "Meeple wall mechanics / test script.",
     uuid: "01a023b6-23cd-797e-be5b-0ffdaffdcca9"
@@ -275,15 +275,15 @@ export const DEFAULT_SCRIPTS = [
   {
     id: "tower-defence-2",
     name: "Tower Defence 2",
-    categories: ["minigame", "robots"],
+    categories: ["minigame", "robots","fun","cursed"],
     author: "denysdt",
-    desc: "Tower Defence mode v2.",
+    desc: "Tower Defence mode v2 with cursed effect, much fun.",
     uuid: "01a044ff-7594-768e-a557-99b89e9c3fb4"
   },
   {
     id: "pvp-denysdt",
     name: "pvp",
-    categories: ["fun", "minigame"],
+    categories: ["minigame"],
     author: "denysdt",
     desc: "Custom PvP battle script.",
     uuid: "01a03025-7ccd-74c7-878f-eb8a5c34cd13"
@@ -298,10 +298,10 @@ export const DEFAULT_SCRIPTS = [
   },
   {
     id: "spinner-denysdt",
-    name: "spinner",
-    categories: ["fun", "cursed"],
+    name: "Heist spinner",
+    categories: ["cursed"],
     author: "denysdt",
-    desc: "Spinner mechanic.",
+    desc: "Around all object spinner heist.",
     uuid: "01a0445d-3b1f-729b-83a1-b0047c4ee31e"
   },
   {
@@ -314,16 +314,16 @@ export const DEFAULT_SCRIPTS = [
   },
   {
     id: "td-not-for-playing",
-    name: "tower defence not for playing",
-    categories: ["minigame"],
+    name: "Tower Defence godgod mode",
+    categories: ["crash","robots"],
     author: "denysdt",
-    desc: "Tower defence test / dev script.",
+    desc: "Tower defence godgod mode - can crash.",
     uuid: "01a03065-3079-7477-9cea-37f8055abf7d"
   },
   {
     id: "td-godmode",
     name: "tower defence godmode",
-    categories: ["minigame", "fun"],
+    categories: ["cursed", "robots"],
     author: "denysdt",
     desc: "Tower defence with godmode enabled.",
     uuid: "01a03060-e08d-7cca-8484-8338cedd4dfb"
@@ -331,33 +331,33 @@ export const DEFAULT_SCRIPTS = [
   {
     id: "td-hardmode",
     name: "tower defence hardmode",
-    categories: ["minigame", "cursed"],
+    categories: ["robots", "cursed"],
     author: "denysdt",
     desc: "Tower defence hard difficulty.",
     uuid: "01a03058-2d37-71d8-88aa-cf295c4ef221"
   },
   {
     id: "for-rearekit-barrels",
-    name: "for rearekit barrels",
+    name: "Random tnt",
     categories: ["fun"],
     author: "denysdt",
-    desc: "Barrels modification script.",
+    desc: "Spawn random tnt on map.",
     uuid: "01a02952-bf2f-7fd3-b5fa-0722abbfe112"
   },
   {
     id: "kenji-bullet-hell",
     name: "kenji bullet hell",
-    categories: ["minigame", "cursed"],
+    categories: ["crash"],
     author: "denysdt",
-    desc: "Kenji bullet hell projectile madness.",
+    desc: "Kenji bullet hell - crash.",
     uuid: "01a00c05-f875-7920-8749-ac108f1f7ceb"
   },
   {
     id: "map-destroyer",
     name: "map destroyer",
-    categories: ["crash", "cursed"],
+    categories: ["crash"],
     author: "denysdt",
-    desc: "Destroys map blocks and environment.",
+    desc: "Destroys map blocks and environment - can crash.",
     uuid: "01a021a8-8781-7073-a811-ca8bb0ee83eb"
   },
 
@@ -367,13 +367,13 @@ export const DEFAULT_SCRIPTS = [
     name: "tic tac toe",
     categories: ["minigame"],
     author: "Danila",
-    desc: "Playable Tic Tac Toe (kółko i krzyżyk) minigame.",
+    desc: "Playable Tic Tac Toe minigame.",
     uuid: "01a02a2d-97f0-7948-9b49-e1e0a29cc628"
   },
   {
     id: "d-pad",
     name: "d-pad",
-    categories: ["fun", "minigame"],
+    categories: ["cursed"],
     author: "Danila",
     desc: "D-pad controller script.",
     uuid: "01a03b5e-1768-74f6-9887-427dd7e209e1"
@@ -381,41 +381,41 @@ export const DEFAULT_SCRIPTS = [
   {
     id: "game-of-life",
     name: "game of life",
-    categories: ["minigame", "fun"],
+    categories: ["cursed"],
     author: "Danila",
     desc: "Conway's Game of Life simulation on map.",
     uuid: "01a03404-3e5e-73d2-a86e-c46d7df19553"
   },
   {
     id: "springboard-button",
-    name: "springboard button",
-    categories: ["fun"],
+    name: "Jumppad button",
+    categories: ["cursed"],
     author: "Danila",
-    desc: "Button triggers springboard effect.",
+    desc: "Jumppad button.",
     uuid: "01a0398a-e350-792f-b1f4-ecbf5684acc3"
   },
   {
     id: "snake-danila",
     name: "snake",
-    categories: ["minigame"],
+    categories: ["cursed"],
     author: "Danila",
-    desc: "Snake minigame implementation.",
+    desc: "Maybe snake but instant vin.",
     uuid: "01a029fa-ae26-7366-a16f-a8d2e98e72b8"
   },
   {
     id: "blockeater",
     name: "blockeater",
-    categories: ["cursed", "fun"],
+    categories: ["cursed"],
     author: "Danila",
     desc: "Consumes map blocks.",
     uuid: "01a029a6-4c32-706b-bac7-7888187014d0"
   },
   {
     id: "snap-characters-to-tiles",
-    name: "snap characters to tiles",
-    categories: ["cursed", "minigame"],
+    name: "Move = 1 block dash",
+    categories: ["cursed"],
     author: "Danila",
-    desc: "Grid tile movement snapping for characters.",
+    desc: "When you move then you teleport 1 block dash.",
     uuid: "01a02744-fd43-74f6-a6e7-006fb437c3c4"
   },
   {
