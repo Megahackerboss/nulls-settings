@@ -3,6 +3,7 @@
  * Dostępne kategorie: 'robots' | 'cursed' | 'minigame' | 'fun' | 'crash'
  */
 export const DEFAULT_SCRIPTS = [
+  // --- ISTNIEJĄCE SKRYPTY ---
   {
     id: "god",
     name: "God",
@@ -17,33 +18,23 @@ export const DEFAULT_SCRIPTS = [
     categories: ["cursed", "fun"],
     author: "ReareKit",
     desc: "If you use pin, then you spawn tnt.",
-    uuid: "nullsbrawl://createAndJoinRoom?roomname=params:v2:JxlzQjnzXO0NdYsfJKQLA5GPprhUrZWgeZN2nycsaVbk0TF0FyUYLRYYxXOz3bGChMlLdGYH04EWpTnIK0P7IyPT8ZrUaabf0oH3XUloCBB8sjID5fZrhUCR6kIllVZnezRmL8JiPErpRpTs4NlOKd9jJ0fzLj67pfGNn9y210emqzhIH0r78gHALaVKH3uUGjDbBlgJezPUbrTuKlnZB19Wj1bU0syoLrUmHa2DMtogNysVY13ln43xzIOmAK3jtidTB7TPdLfR0xLgG8tPlZRQEhq2h1e3lJNW55RhV50irzQs17jU2ejLPEbmwKnQpyKLfDnIvhwdDHcU7oGwe6BTsxhoBzDOFnlpk0U8yCiOzlrSxfD4tZJbp4JTqDcBLykylYzgTKpz8mdKOvyJtmoLHP1JcP4pSHNCmIW8sjCaTxwc6sMtYpYKnsaFKALY7lcQR4KEdhuxvSuU9e514Qpb7rcfBnmd3h0NnRft1GEKxEA6fp0vZz4iteE1vRD9NW01wx38LJrq1vI6uqFeuyBS9lXCe7YNOV9FC96t1cz&friendly=1&side=0"
+    uuid: "01a032e2-78ee-79a4-b5b2-390bf3924f3f"
   },
-
   {
     id: "tntnomove",
     name: "Tnt no move",
-    categories: ["cursed","fun"],
+    categories: ["cursed", "fun"],
     author: "ReareKit",
     desc: "When you no move, you spawn tnt.",
-    uuid: "nullsbrawl://createAndJoinRoom?roomname=params:v2:JxlzQjnzXO0NdYsfJKQLA5GPprhUrZWgeZN2nycsaVbk0TF0FyUYLRYYxXOz3bGChMlLdGYH04EWpTnIK0P7IyPT8ZrUaabf0oH3XUloCBB8sjID5fZrhUCR6kIlpYbHUNRtjRDVYLHFYcU50vwBynLcLKlLLOVoxSJ33kWKTnjkzRyc7p227934OolO79N6q2b5uu1IgZNJRCtRKh4ZKpXw2MMmhc5TVNJwVnNgwABqsLyJx9cGAULaFC2F1tZkv6TtmLjTdIsmZ0gj2kAdYESjipur3eVGA05VeChtJ4N8iZnQKZw7zmjfXPrBHZL2VoSl2uvAKZgwnc1rq1CV4SH2QR8w48Hq3yKP0pl66mfnOGegv9hcLDrFnb9Ru3BJeM26ScDcxUB3ekgvnB10Z637lN8YDMXUOtshlCAQdtIazW1jXdIMgdMsQyoM3t7PJX9KRdWVr069vu9Bdh6zq5CsA4xw0gdd8EEcXfq7BwC5oz4tgaKBfxD90QutBs6qz4RaXalXzkfg4yAqpc5miBuDc25xStgPcrOPEKSMw4D&friendly=1&side=0"
+    uuid: "01a032e7-0c5e-7406-ab35-d4335eb8f907"
   },
-  {
-    id: "tetris",
-    name: "tetris",
-    categories: ["minigame"],
-    author: "ReareKit",
-    desc: "Idk bro just yes",
-    uuid: "nullsbrawl://createAndJoinRoom?roomname=params:v2:JxlzQjnzXO0NdYsfJKQLA5GPprhUrZWgeZN2nycsaVbk0TF0FyUYLRYYxXOz3bGChMlLdGYH04EWpTnIK0P7IyPT8ZrUaabf0oH3XUloCBB8sjID5fZrhUCR6kWZkIum5fMi0zJA3oSM1ULUcOsv589oJyrz0bESE54UvygX42Lsq08xsffOaHpyPvLjs1UshFNYIgNZG6XOxUYnwJbZ0X1CjcAhyH7Hpbujknhh5I01NBMXoyAAOw1GhEvJJkWDoYIPi1B7TdrRHcaVhFdnc7sCZV8y5pX9oa1sx72WfOvjT5s3Teq6I0SBZ8IbK7tiK7hMBSiHKGuBgCzCwjiByhgG0m6doaen3Y6x1tebJoNeUqDkir4Ahe5eOQpewQ3r0dN2jecbUYMVJRrqwSotVrnxkagnjwM6hoNK43d2ge805buweX9i8t2lj0Vls6MQUwLcpJleThd7kNoNN4VtUt6ewPiVbATd0SbvUCcOPqWfHFs9ItTtkLBoapHdfUvLTaIhfW8oPVRMPTO6xAhhwAFy9hOzeDLRUz7Sou2joIX&friendly=1&side=0"
-  },
-
   {
     id: "snake1",
     name: "Snake1",
     categories: ["minigame"],
     author: "ReareKit",
     desc: "Snake move when you move(only owner).",
-    uuid: "nullsbrawl://createAndJoinRoom?roomname=params:v2:JxlzQjnzXO0NdYsfJKQLA5GPprhUrZWgeZN2nycsaVbk0TF0FyUYLRYYxXOz3bGChMlLdGYH04EWpTnIK0P7IyPT8ZrUaabf0oH3XUloCBB8sjID5fZrhUCR6kTpqnXreRVxo0jgUgFUeIHGfykP33qSqzbXjGYN1yeCB1oqkfwJrJlyaIh5eguAvaTTautGDYUczZfkeA6atz1w58vMv7wKHmyXXi0GEnmMRiEPLYCgrwp7mKfKNV97NYIMjSvnnV1vKj6wuNOfWbO6zvMrtfNbAGXPBLqCrdTpVc7UY615k1z9eeG5IrDmzvRQfE25oLA2a7RXfhpOzb1oENE368VywHzZdjbvNjoLD2qqdgvyiYGRwVWCSC7r6wtNfrMC81mVVhMJz9fET5aIqmAmfieVO6Ew41Ogz8u0lhMTXGAzNO6PkEnYtF1eZg4bT9ctutRdT0zd36JmKCTuZOP7YJ1ojN44kaICrmsJlHRTtqtbX1cH1oH1j8QwPveL2BMaUiyeR7JNqKTblEFmexN6DrbfuYqQH0LWinC5wU8Yr89&friendly=1&side=0"
+    uuid: "01a0332d-6378-721a-9344-3edd037e6e10"
   },
   {
     id: "snake2",
@@ -51,42 +42,79 @@ export const DEFAULT_SCRIPTS = [
     categories: ["minigame"],
     author: "ReareKit",
     desc: "Snake move when you move, 2 snakes.",
-    uuid: "nullsbrawl://createAndJoinRoom?roomname=params:v2:JxlzQjnzXO0NdYsfJKQLA5GPprhUrZWgeZN2nycsaVbk0TF0FyUYLRYYxXOz3bGChMlLdGYH04EWpTnIK0P7IyPT8ZrUaabf0oH3XUloCBB8sjID5fZrhUCR6kkR6pakCmPajm7aXYxrxdBnI5eJdPijWbshChZ8mmA21OkN4JicHkrvaYED1UlieZmMtXt5pTCs5r8QqhoRQxNtYbC1A7q4WyG0gUpiTxEPKi0ZnjPeLcbKxLcUpp9LUPPS8tq0ZoRMqC8jtdsj0vGYIjoxFt67gd2riN6tKuDfho5uwQ20rjk4USzmTKu1hMBZBNwQ0MyvnpjodQPRMTcwLtCmLoWCUl0aR7gD0xq3AD0xF7ah7xmcbuZb2dQ3cn7C6KHSedetXAQ5FXBsoNB4USKOHyLo5w8IRsYW7YuyMeD4wmCh2vvpnneZ2X9atmGGGeVy1kCwB0AVBhR5Pw7RDLGOW5KFfJ8HUez5pTaZ5Ocbrk8jAl0VlcemvB1wITPPcgPDWPjOZPfhcLahWMWndR8dya6qVW5gaeCFMvT6nYqVz9J&friendly=1&side=0"
+    uuid: "01a034f9-bfd1-7927-a57d-ccf705dc570e"
   },
-
   {
     id: "boxpin",
     name: "Box Pin",
     categories: ["fun"],
     author: "RearKit",
     desc: "When you use pin then you spawn powercube with 4500hp in all game modes.",
-    uuid: "nullsbrawl://createAndJoinRoom?roomname=params:v2:JxlzQjnzXO0NdYsfJKQLA5GPprhUrZWgeZN2nycsaVbk0TF0FyUYLRYYxXOz3bGChMlLdGYH04EWpTnIK0P7IyPT8ZrUaabf0oH3XUloCBB8sjID5fZrhUCR6kGLxQlkA7GNr80fg3qseHyF6iA4Ub33JB3OAalnsCDpCbKyAxJQiYfM5eNjpvnkHGd5dZf1uuDbyrZUwuE33dRw2TREt9IQ3yZj6XDmiu4ZglhLluGLlBqHGmBedzGMgluzAVPBOFNB2jKZHmcTQIRcl4ZZzmYIvJoelAUyzhJY9Sll2PAgqfclN8EYzKBQcRfLj5wjG1hnfN0hsbCQ6fG1Cj18UQSjUDYkNhLSdCVmN702eHVFkbW7Lq2v0b90Nk4l6NsMdE0uA2q6XX83TfeA3oTyhS1hJRxBBYa17FZ5aX9QeVNoxu65Hz37RqhWa7Es7gQ9xcnykHahlmk50ltkeo3QVrlKhb9OHT4NjEb8CME2aUOd6NzuSkWWENp5brpt4kzXxmlODJhbZVLomM0t9aRznyb9Aaj3pbjwDkhmkVt6W4b&friendly=1&side=0"
+    uuid: "01a0328d-96df-7a43-85ea-6d5e04822b0f"
   },
   {
     id: "tntsec",
     name: "TNT every second",
-    categories: ["fun","cursed"],
+    categories: ["fun", "cursed"],
     author: "RearKit",
     desc: "ALl player spawn tnt every second.",
-    uuid: "nullsbrawl://createAndJoinRoom?roomname=params:v2:JxlzQjnzXO0NdYsfJKQLA5GPprhUrZWgeZN2nycsaVbk0TF0FyUYLRYYxXOz3bGChMlLdGYH04EWpTnIK0P7IyPT8ZrUaabf0oH3XUloCBB8sjID5fZrhUCR6kTiaZ6d6ppLC3zXpad4NrG79QLqcCfkZeddgefTSF0sjRjGkuN7r18ZO4NgPPocWyfism0QlLVAdQDHnRH2pIVOTcDd6VwjCk6nJOOzyjivzMhowBTgCMzSRcfMGyjQi46FYaEfflf6a983yw8i9d26fSSX5mOTCCdaXg6YNgG1EwE9IZ0PuBJA6FYpxYNZgApCnXkIC7Bz0vDrXvjH2xGmd5ivqNWQQIOdaQbk3vBqMCKn7yKB2thwy6i2qHDV1NagRkPVIp9Buj7uoedDHJBXyX6MQljgCMv5yTY3iAjLutQksXdqHdPDEAAx10BKhokToJEwM9ol7VC8eCR8BjEl5jnnpl7U1yhvimpX8BcZyXlxsg5x9nlzIirwYDoTG5x3vruR6NmB7CIRRVSPtZ82Lr6tMCZW8sklK00hWZDqxYEMMd3&friendly=1&side=0"
+    uuid: "01a03308-5749-732b-8612-4345a4e94224"
   },
-
   {
     id: "godzillapin",
     name: "Godzilla Pin",
     categories: ["crash"],
     author: "RearKit",
     desc: "When you use emote, you spawn godzilla. (WARRNING: KILL GODZILLA IS CRASH)",
-    uuid: "nullsbrawl://createAndJoinRoom?roomname=params:v2:5UMh5qpmlkBLH0Ex63rpjdc5304CIaKPQF2L1a8CnuC3SZWXjsMoqWhV98AO1kMMT1kTxL8SqwiBqAicMxfYEMiWAaBg8EnHFQ98PuAg4JGzKnLwvm61ng7H0blIwetaEAuA8hzVcFqFxVqo13fsgqw7XWXcFMVaHo3aGaXcuwRoMlpNzG9G6glPUUEwOBtfcaGI0wiH9ykfSebGzKym3WEtl4y0lvAtSrkkslzTxCVx5w1caLw0LFyWDfvO2gKutQSsj2VQBbpe86dlT9903li97tbXMkamyWVWaimacPWtOWi146eZEyxetWTxQmlDzn7BxGgRLrJNV0ehF8K0zEePMdaX3ESjDbLJSuM73dqVIaw1D3N9Hs7UYYWJbIyP1q58njzEtSI1MsGCDI3QOokOclfHCH8hzdis3zE5z6JwWG1Sn9EGc2XmaDGk4Ae0XnbtORyxBhmuEut7gPeFUGo3fGJzNMVElrVsJHszzQgbMLi1FAxPB8f5iJUITCZwIVBqvzuxryvR0tU0jyLluwl07kQgpFB5WUDkAIaFdyOiSb&friendly=1&side=0"
+    uuid: "01a03a41-e0ca-74a3-a493-e2831b986795"
   },
-
   {
     id: "snake3",
     name: "Snake all players",
-    categories: ["fun","minigame"],
+    categories: ["fun", "minigame"],
     author: "RearKit",
     desc: "All players got snake, snake move when player move.",
-    uuid: "nullsbrawl://createAndJoinRoom?roomname=params:v2:5UMh5qpmlkBLH0Ex63rpjdc5304CIaKPQF2L1a8CnuC3SZWXjsMoqWhV98AO1kMMT1kTxL8SqwiBqAicMxfYEMiWAaBg8EnHFQ98PuAg4JGzKnLwvm61ng7H0Z4DnzCeSfSplGpWtG243Hil8TYiDqbnf2vcM16K7Cz7ZMQ5S0N0HjPnKtyayVaTLQlG1f7WSABp6K1gF3lqnzIXILPhIyrcfw1hT8ABZEFTnqi9aXBeKhj60VuuNOQSxk7SJ2lhIogh8ZlOQgOhjFyZAvMYz5mbeGbfxFWQkSHdxSBVA1dIXRWgCHr2sNMSf41eJlvFyz3L13CviesYDzq0fKZ5hvrkiBxBJ5tGr4NAf69pwrQuPtiBdZHCVAXtaVhvuXkgKBygf64ELV0k2qG8YZrXqVuY7rN5igpDg3McWqcfwQ7UqjMgfejJhsZbZdSYZom1i2pVx81wcunLuCz5TwamcjTnU1IWbIb9hZJY52fZvzH5MSVXRkTHEu3H7sbCRrNQotfHS7kvsOLtwERhfbCKT6TYYh3egoUikskeilglCBB1af&friendly=1&side=0"
+    uuid: "01a03512-63ce-7139-9587-5c38ae6f422c"
+  },
+  {
+    id: "snake4",
+    name: "Players head snake",
+    categories: ["fun", "minigame"],
+    author: "RearKit",
+    desc: "All players got snake, snake move when player move.",
+    uuid: "01a04d1b-9cfd-7119-a550-18e35c64ec02"
+  },
+  {
+    id: "ghost1",
+    name: "primo ghost",
+    categories: ["fun"],
+    author: "RearKit",
+    desc: "Primo is ghost",
+    uuid: "01a05921-c0d0-7e2a-93d6-a1bf3b4c7c5b"
+  },
+  {
+    id: "ghost2",
+    name: "Host is ghost",
+    categories: ["fun"],
+    author: "RearKit",
+    desc: "Host is ghost.",
+    uuid: "01a059ee-5855-7998-b955-1c8a8409a567"
+  },
+  {
+    id: "ghost3",
+    name: "Bolt is ghost",
+    categories: ["fun"],
+    author: "RearKit",
+    desc: "Bolt is ghost.",
+    uuid: "01a05c14-82fc-78fb-af22-045684a4b48b"
+  },
+  {
+    id: "amongus10",
+    name: "Among Us",
+    categories: ["minigame", "cursed"],
+    author: "RearKit",
+    desc: "This is implementation among us to null's brawl, use chat for rules.",
+    uuid: "01a06e52-a90b-7608-9962-525b16d75321"
   },
   {
     id: "robotsw",
@@ -94,59 +122,517 @@ export const DEFAULT_SCRIPTS = [
     categories: ["robots"],
     author: "Evserym",
     desc: "Spawn 2 boss robot",
-    uuid: "nullsbrawl://createAndJoinRoom?roomname=params:v2:JxlzQjnzXO0NdYsfJKQLA5GPprhUrZWgeZN2nycsaVbk0TF0FyUYLRYYxXOz3bGChMlLdGYH04EWpTnIK0P7IyPT8ZrUaabf0oH3XUloCBB8sjID5fZrhUCR60sSPfkC50nUSVZxEECd3aqEjm9gCSJ1W8K8tqCye4082reBkmzxUT1UKU1cU7PaLQRDHmY0EPXdX2bTMtGl4GhrpSS2qXVyuU8rfWuMO9ESbGOgCPI1fr0bRoAZjd3kHrNbvAVHlQYYIO8qxkzYNTRr1axSCkiChdbVuF95vWyuh9ydd9tfjkoVSeERQey9tlFCJelQSaTwlsLnzUTDFcEaiWvH3iirtaTTnjs8DhaDgIRU6l6ZBcSLEfddOd2OKy8DDz2t8t5H4slTmgDpPjBLaoSvCGfmexl1xmWKHqGm8EpDu8lRiqWkbOfS3oMudMBn2f9tiFRM1BmPa9rgfUSAj1UgLq2YvjPgVA0CL4sk81ywuykknoaHAvEGKr1iq5WBtQHdJesON3lk8PLnl4GZwqPC9A4kNgLK3iitWhXoxjeyDy1&friendly=1&side=0"
+    uuid: "01a02ff3-491a-7088-9380-10016d9e7d8a"
   },
-
   {
     id: "crash1",
     name: "Crash",
     categories: ["crash"],
     author: "Evserym",
     desc: "Crash game when start.",
-    uuid: "nullsbrawl://createAndJoinRoom?roomname=params:v2:JxlzQjnzXO0NdYsfJKQLA5GPprhUrZWgeZN2nycsaVbk0TF0FyUYLRYYxXOz3bGChMlLdGYH04EWpTnIK0P7IyPT8ZrUaabf0oH3XUloCBB8sjID5fZrhUCR5zwRNmOr6JHJ4HljnH3EQLPqK4ItBUIIMrvNtInIITSUPDPBgyZalmBKUnsys8sa07BOI80rc5GOdHDLa1nitCeoYKLeOdWUGc3MGglh4theKcJDSMJy1QXmt6dN4OXO39m3oDEzQdjK5RTU2r0ApuWAKm8Ch3HHk2Om56xE8QAPVaxd2yuQ2buiTdCnpsdOC2DboUeXgbTWgt33SKEMMmojNSJVxorh3l80r5ssrhChi1l8C8LV36Rfs5BVKDxiOk6Y3HHlCS91rUADTg088nKIyZNGixAnBzsBR2HFl4HzWfbjaTJccIbgPJ7hz9oisEhjeSDyukl6DLcUB7iXaySeqJ2kyBfQeZM6ewpicWeEIu1zLYFpS54vgQNbcilRyWRbbmPfIWJuXBjw3Z1yfnH6P6VDS3pW0Nuxvand6Tw4cY3mSTN&friendly=1&side=0"
+    uuid: "01a02b2e-839b-77df-a847-1884ae985a3f"
   },
-  {
-    id: "godboss",
-    name: "God Robots",
-    categories: ["cursed","robots"],
-    author: "Evresym",
-    desc: "Inf super, much boss with much hp, all players got much health.",
-    uuid: "nullsbrawl://createAndJoinRoom?roomname=params:v2:JxlzQjnzXO0NdYsfJKQLA5GPprhUrZWgeZN2nycsaVbk0TF0FyUYLRYYxXOz3bGChMlLdGYH04EWpTnIK0P7IyPT8ZrUaabf0oH3XUloCBB8sjID5fZrhUCR6joJGEo5VtvHF7mdoj21pbtQPr7rxbzwaqGzQBvp0Yq7H8r8D6i2fRwRNxkgDMulMaVRxGS0p5bw4SUojEU7qTQQKWKzSGbM3rz0z9JKeJqY8bMp3PVfcSwEmVTfBcVEPnHlbWz4v6P1631mgx6Zc1LPlOSQe7PbGXxXNqgt2K5bU61pJqlEZm0BPnQOETGoyc9S8jUwsyCZcXfDB4ZgVqz2W6QEh4y7dvxvREvmwJVXFycSH5c2vCypNFrEVghbeQZCsI4hYY5RtdIzFpA79MYtMG4sjPOMiE4CZE6aa1YXZFjPJEZDeyDwjAiWCQiioygJ791Q8x9QMUubvjprOhwNOB1Tx0bF85f84ldnjwX2mhVp2P3MDvS1FSLfhJs6a6TrBg5JHca4MD2iHsMQTJdarhKFcovBrMj2RIZfVXRlsmMRkoX&friendly=1&side=0"
-  },
-
   {
     id: "buffwalk",
     name: "Spawn buff when move",
-    categories: ["fun","cursed"],
+    categories: ["fun", "cursed"],
     author: "Evresym",
     desc: "When owner move, then spawn buff items.",
-    uuid: "nullsbrawl://createAndJoinRoom?roomname=params:v2:JxlzQjnzXO0NdYsfJKQLA5GPprhUrZWgeZN2nycsaVbk0TF0FyUYLRYYxXOz3bGChMlLdGYH04EWpTnIK0P7IyPT8ZrUaabf0oH3XUloCBB8sjID5fZrhUCR6ky1eN8Se4uJFRrd4WNPyNsU0q1w3IjyNKMKym4JCLa1YqkgBHYKhpso22bSNRZ0X4jrLhyCmRRZFuuwnSlnhiXq5FYPyhuD96fUww3wT9tpL25sbQ2usAbCuKhLKmBKxZOHCJaEtI4R6Qefay5emsWwXdkIoBT39gaWuaPBsEYEa1Yhxw1RqHHe6YFzDq4xr1SYu84U2b2utixTMqU5LTbXMGfBlFz7oFBVXqQAhMXI5Pn1JKZevMyx5jW4V4R7UVRIXAJDT7WIWIFE5CFPJ50iFBcm6ZwkfxYtVLhjf24B0sFIUiKCzv3ux5SloTm4qWcleJ9edEgApJhBC5wmOD4v8CfVMYJRjXDZoskmXbZLbFh8Zar2a83CNyYlmxYmew0N9pB4vogYMh4SXIUosKw6irdXgxNUV0qBpKVSN6kbqtqixGn&friendly=1&side=0"
+    uuid: "01a035b6-c402-74a4-80c1-2110d7e5c3c5"
   },
   {
-    id: "tntsec",
-    name: "TNT every second",
-    categories: ["fun","cursed"],
-    author: "RearKit",
-    desc: "ALl player spawn tnt every second.",
-    uuid: "nullsbrawl://createAndJoinRoom?roomname=params:v2:JxlzQjnzXO0NdYsfJKQLA5GPprhUrZWgeZN2nycsaVbk0TF0FyUYLRYYxXOz3bGChMlLdGYH04EWpTnIK0P7IyPT8ZrUaabf0oH3XUloCBB8sjID5fZrhUCR6kTiaZ6d6ppLC3zXpad4NrG79QLqcCfkZeddgefTSF0sjRjGkuN7r18ZO4NgPPocWyfism0QlLVAdQDHnRH2pIVOTcDd6VwjCk6nJOOzyjivzMhowBTgCMzSRcfMGyjQi46FYaEfflf6a983yw8i9d26fSSX5mOTCCdaXg6YNgG1EwE9IZ0PuBJA6FYpxYNZgApCnXkIC7Bz0vDrXvjH2xGmd5ivqNWQQIOdaQbk3vBqMCKn7yKB2thwy6i2qHDV1NagRkPVIp9Buj7uoedDHJBXyX6MQljgCMv5yTY3iAjLutQksXdqHdPDEAAx10BKhokToJEwM9ol7VC8eCR8BjEl5jnnpl7U1yhvimpX8BcZyXlxsg5x9nlzIirwYDoTG5x3vruR6NmB7CIRRVSPtZ82Lr6tMCZW8sklK00hWZDqxYEMMd3&friendly=1&side=0"
-  },
-
-  {
-    id: "godzillapin",
-    name: "Godzilla Pin",
-    categories: ["crash"],
-    author: "RearKit",
-    desc: "When you use emote, you spawn godzilla. (WARRNING: KILL GODZILLA IS CRASH)",
-    uuid: "nullsbrawl://createAndJoinRoom?roomname=params:v2:5UMh5qpmlkBLH0Ex63rpjdc5304CIaKPQF2L1a8CnuC3SZWXjsMoqWhV98AO1kMMT1kTxL8SqwiBqAicMxfYEMiWAaBg8EnHFQ98PuAg4JGzKnLwvm61ng7H0blIwetaEAuA8hzVcFqFxVqo13fsgqw7XWXcFMVaHo3aGaXcuwRoMlpNzG9G6glPUUEwOBtfcaGI0wiH9ykfSebGzKym3WEtl4y0lvAtSrkkslzTxCVx5w1caLw0LFyWDfvO2gKutQSsj2VQBbpe86dlT9903li97tbXMkamyWVWaimacPWtOWi146eZEyxetWTxQmlDzn7BxGgRLrJNV0ehF8K0zEePMdaX3ESjDbLJSuM73dqVIaw1D3N9Hs7UYYWJbIyP1q58njzEtSI1MsGCDI3QOokOclfHCH8hzdis3zE5z6JwWG1Sn9EGc2XmaDGk4Ae0XnbtORyxBhmuEut7gPeFUGo3fGJzNMVElrVsJHszzQgbMLi1FAxPB8f5iJUITCZwIVBqvzuxryvR0tU0jyLluwl07kQgpFB5WUDkAIaFdyOiSb&friendly=1&side=0"
+    id: "instantdeath",
+    name: "Instant death",
+    categories: ["cursed"],
+    author: "Evresym",
+    desc: "Just death.",
+    uuid: "01a04ee3-5217-7cae-92dc-0adedc03a64f"
   },
 
+  // --- NOWE SKRYPTY: lilmuff1 ---
   {
-    id: "snake3",
-    name: "Snake all players",
-    categories: ["fun","minigame"],
-    author: "RearKit",
-    desc: "All players got snake, snake move when player move.",
-    uuid: "nullsbrawl://createAndJoinRoom?roomname=params:v2:5UMh5qpmlkBLH0Ex63rpjdc5304CIaKPQF2L1a8CnuC3SZWXjsMoqWhV98AO1kMMT1kTxL8SqwiBqAicMxfYEMiWAaBg8EnHFQ98PuAg4JGzKnLwvm61ng7H0Z4DnzCeSfSplGpWtG243Hil8TYiDqbnf2vcM16K7Cz7ZMQ5S0N0HjPnKtyayVaTLQlG1f7WSABp6K1gF3lqnzIXILPhIyrcfw1hT8ABZEFTnqi9aXBeKhj60VuuNOQSxk7SJ2lhIogh8ZlOQgOhjFyZAvMYz5mbeGbfxFWQkSHdxSBVA1dIXRWgCHr2sNMSf41eJlvFyz3L13CviesYDzq0fKZ5hvrkiBxBJ5tGr4NAf69pwrQuPtiBdZHCVAXtaVhvuXkgKBygf64ELV0k2qG8YZrXqVuY7rN5igpDg3McWqcfwQ7UqjMgfejJhsZbZdSYZom1i2pVx81wcunLuCz5TwamcjTnU1IWbIb9hZJY52fZvzH5MSVXRkTHEu3H7sbCRrNQotfHS7kvsOLtwERhfbCKT6TYYh3egoUikskeilglCBB1af&friendly=1&side=0"
+    id: "bedwars-beta",
+    name: "BedWars beta",
+    categories: ["minigame", "fun"],
+    author: "lilmuff1",
+    desc: "BedWars minigame beta version.",
+    uuid: "01a04dd3-ab8f-77b6-ab1c-e388a78b10e1"
+  },
+  {
+    id: "mine-lilmuff1",
+    name: "Mine",
+    categories: ["fun", "cursed"],
+    author: "lilmuff1",
+    desc: "Mine mechanics script.",
+    uuid: "01a029da-3b65-7580-8001-1d72e7fe002b"
+  },
+  {
+    id: "raidboss-lilmuff1",
+    name: "RaidBoss",
+    categories: ["robots", "minigame"],
+    author: "lilmuff1",
+    desc: "Custom Raid Boss fight mechanics.",
+    uuid: "01a02a1b-f394-76ee-ae40-15ec1695773d"
+  },
+  {
+    id: "orb-spawner",
+    name: "OrbSpawner",
+    categories: ["fun"],
+    author: "lilmuff1",
+    desc: "Spawns orbs in game.",
+    uuid: "01a02ad6-9072-7376-87fd-7c8449d583bb"
+  },
+  {
+    id: "fun-lilmuff1-1",
+    name: "FUN",
+    categories: ["fun"],
+    author: "lilmuff1",
+    desc: "Fun modifier script.",
+    uuid: "01a029e9-592d-7869-8ed0-49c11b08d64d"
+  },
+  {
+    id: "fun-lilmuff1-2",
+    name: "FUN 2",
+    categories: ["fun"],
+    author: "lilmuff1",
+    desc: "Fun modifier script part 2.",
+    uuid: "01a029f1-c27b-7a26-bd2c-ba9fb7a7443c"
+  },
+  {
+    id: "megaboss-warning-360",
+    name: "MegaBossWarning360 on death",
+    categories: ["robots", "cursed"],
+    author: "lilmuff1",
+    desc: "Triggers Mega Boss warning effect on death in a 360 pattern.",
+    uuid: "01a024c2-9bde-70eb-8fdf-ff26d46e5cbf"
+  },
+  {
+    id: "characters-gallery",
+    name: "Characters Gallery",
+    categories: ["fun"],
+    author: "lilmuff1",
+    desc: "Showcase / Gallery of characters.",
+    uuid: "01a0258d-036f-7adf-b7a6-c950b73fd25c"
+  },
+  {
+    id: "springboard-up-fullmap",
+    name: "SpringBoardUp full map",
+    categories: ["fun", "cursed"],
+    author: "lilmuff1",
+    desc: "Springboards across the entire map.",
+    uuid: "01a029bb-ca43-7623-b234-3114d5bc9642"
+  },
+  {
+    id: "oneshot",
+    name: "ONESHOT",
+    categories: ["cursed", "fun"],
+    author: "lilmuff1",
+    desc: "One shot kill mode.",
+    uuid: "01a029a8-0990-771f-9d11-5b29a41bb0cc"
+  },
+  {
+    id: "items-gallery",
+    name: "items gallery",
+    categories: ["fun"],
+    author: "lilmuff1",
+    desc: "Showcase gallery of items.",
+    uuid: "01a0264a-0635-7193-87ba-ce4e9b2d6d13"
+  },
+  {
+    id: "all-blocks-test",
+    name: "all blocks test",
+    categories: ["fun"],
+    author: "lilmuff1",
+    desc: "Test script showcasing all block types.",
+    uuid: "01a023c9-5fe8-7dc6-99f4-d971bbc04449"
+  },
+  {
+    id: "brawlball-lilmuff1",
+    name: "BrawlBall",
+    categories: ["minigame", "fun"],
+    author: "lilmuff1",
+    desc: "Custom Brawl Ball script.",
+    uuid: "01a02487-07e5-7c3a-85c8-6e4c469f8cc9"
+  },
+  {
+    id: "area-effects-gallery",
+    name: "area effects gallery",
+    categories: ["fun"],
+    author: "lilmuff1",
+    desc: "Showcase of area of effect visual markers and triggers.",
+    uuid: "01a02436-130c-7e9b-9289-babbed97a913"
+  },
+  {
+    id: "meeple-wall-default",
+    name: "MeepleWallDefault",
+    categories: ["fun"],
+    author: "lilmuff1",
+    desc: "Meeple wall mechanics / test script.",
+    uuid: "01a023b6-23cd-797e-be5b-0ffdaffdcca9"
+  },
+
+  // --- NOWE SKRYPTY: denysdt ---
+  {
+    id: "tower-defence-2",
+    name: "Tower Defence 2",
+    categories: ["minigame", "robots"],
+    author: "denysdt",
+    desc: "Tower Defence mode v2.",
+    uuid: "01a044ff-7594-768e-a557-99b89e9c3fb4"
+  },
+  {
+    id: "pvp-denysdt",
+    name: "pvp",
+    categories: ["fun", "minigame"],
+    author: "denysdt",
+    desc: "Custom PvP battle script.",
+    uuid: "01a03025-7ccd-74c7-878f-eb8a5c34cd13"
+  },
+  {
+    id: "tower-defence-1",
+    name: "tower defence",
+    categories: ["minigame", "robots"],
+    author: "denysdt",
+    desc: "Classic Tower Defence minigame.",
+    uuid: "01a0253f-8c4b-7fa3-91c9-a5979eb066f6"
+  },
+  {
+    id: "spinner-denysdt",
+    name: "spinner",
+    categories: ["fun", "cursed"],
+    author: "denysdt",
+    desc: "Spinner mechanic.",
+    uuid: "01a0445d-3b1f-729b-83a1-b0047c4ee31e"
+  },
+  {
+    id: "random-blocks",
+    name: "random blocks",
+    categories: ["fun", "cursed"],
+    author: "denysdt",
+    desc: "Spawns or places random blocks across map.",
+    uuid: "01a0235a-9757-7a99-98d1-96c2422a989b"
+  },
+  {
+    id: "td-not-for-playing",
+    name: "tower defence not for playing",
+    categories: ["minigame"],
+    author: "denysdt",
+    desc: "Tower defence test / dev script.",
+    uuid: "01a03065-3079-7477-9cea-37f8055abf7d"
+  },
+  {
+    id: "td-godmode",
+    name: "tower defence godmode",
+    categories: ["minigame", "fun"],
+    author: "denysdt",
+    desc: "Tower defence with godmode enabled.",
+    uuid: "01a03060-e08d-7cca-8484-8338cedd4dfb"
+  },
+  {
+    id: "td-hardmode",
+    name: "tower defence hardmode",
+    categories: ["minigame", "cursed"],
+    author: "denysdt",
+    desc: "Tower defence hard difficulty.",
+    uuid: "01a03058-2d37-71d8-88aa-cf295c4ef221"
+  },
+  {
+    id: "for-rearekit-barrels",
+    name: "for rearekit barrels",
+    categories: ["fun"],
+    author: "denysdt",
+    desc: "Barrels modification script.",
+    uuid: "01a02952-bf2f-7fd3-b5fa-0722abbfe112"
+  },
+  {
+    id: "kenji-bullet-hell",
+    name: "kenji bullet hell",
+    categories: ["minigame", "cursed"],
+    author: "denysdt",
+    desc: "Kenji bullet hell projectile madness.",
+    uuid: "01a00c05-f875-7920-8749-ac108f1f7ceb"
+  },
+  {
+    id: "map-destroyer",
+    name: "map destroyer",
+    categories: ["crash", "cursed"],
+    author: "denysdt",
+    desc: "Destroys map blocks and environment.",
+    uuid: "01a021a8-8781-7073-a811-ca8bb0ee83eb"
+  },
+
+  // --- NOWE SKRYPTY: Danila ---
+  {
+    id: "tic-tac-toe",
+    name: "tic tac toe",
+    categories: ["minigame"],
+    author: "Danila",
+    desc: "Playable Tic Tac Toe (kółko i krzyżyk) minigame.",
+    uuid: "01a02a2d-97f0-7948-9b49-e1e0a29cc628"
+  },
+  {
+    id: "d-pad",
+    name: "d-pad",
+    categories: ["fun", "minigame"],
+    author: "Danila",
+    desc: "D-pad controller script.",
+    uuid: "01a03b5e-1768-74f6-9887-427dd7e209e1"
+  },
+  {
+    id: "game-of-life",
+    name: "game of life",
+    categories: ["minigame", "fun"],
+    author: "Danila",
+    desc: "Conway's Game of Life simulation on map.",
+    uuid: "01a03404-3e5e-73d2-a86e-c46d7df19553"
+  },
+  {
+    id: "springboard-button",
+    name: "springboard button",
+    categories: ["fun"],
+    author: "Danila",
+    desc: "Button triggers springboard effect.",
+    uuid: "01a0398a-e350-792f-b1f4-ecbf5684acc3"
+  },
+  {
+    id: "snake-danila",
+    name: "snake",
+    categories: ["minigame"],
+    author: "Danila",
+    desc: "Snake minigame implementation.",
+    uuid: "01a029fa-ae26-7366-a16f-a8d2e98e72b8"
+  },
+  {
+    id: "blockeater",
+    name: "blockeater",
+    categories: ["cursed", "fun"],
+    author: "Danila",
+    desc: "Consumes map blocks.",
+    uuid: "01a029a6-4c32-706b-bac7-7888187014d0"
+  },
+  {
+    id: "snap-characters-to-tiles",
+    name: "snap characters to tiles",
+    categories: ["cursed", "minigame"],
+    author: "Danila",
+    desc: "Grid tile movement snapping for characters.",
+    uuid: "01a02744-fd43-74f6-a6e7-006fb437c3c4"
+  },
+  {
+    id: "split-damage-teammates",
+    name: "split damage between teammates",
+    categories: ["fun", "cursed"],
+    author: "Danila",
+    desc: "Damage taken is split evenly between teammates.",
+    uuid: "01a02726-522e-7246-ab4d-5537952b80f3"
+  },
+  {
+    id: "share-player-damage",
+    name: "share player damage",
+    categories: ["fun", "cursed"],
+    author: "Danila",
+    desc: "Shared damage pool among players.",
+    uuid: "01a0194f-468d-7071-a59f-7ff652b78a22"
+  },
+
+  // --- NOWE SKRYPTY: Banaanae ---
+  {
+    id: "banaanae-script-19",
+    name: "New Script 19",
+    categories: ["fun"],
+    author: "Banaanae",
+    desc: "Custom script by Banaanae.",
+    uuid: "01a0335e-0a16-75c9-945a-b5c771c72098"
+  },
+  {
+    id: "banaanae-script-18",
+    name: "New Script 18",
+    categories: ["fun"],
+    author: "Banaanae",
+    desc: "Custom script by Banaanae.",
+    uuid: "01a03343-d72d-7295-b00e-4a8f749f3972"
+  },
+  {
+    id: "gzilla-banaanae",
+    name: "gzilla",
+    categories: ["robots", "cursed"],
+    author: "Banaanae",
+    desc: "Godzilla modification script.",
+    uuid: "01a0325d-3958-752f-9f63-7dbab568d666"
+  },
+  {
+    id: "banaanae-script-15",
+    name: "New Script 15",
+    categories: ["fun"],
+    author: "Banaanae",
+    desc: "Custom script by Banaanae.",
+    uuid: "01a03250-3f6d-7cac-b1a2-be48e219338c"
+  },
+  {
+    id: "godzilla-banaanae",
+    name: "Godzilla",
+    categories: ["robots", "fun"],
+    author: "Banaanae",
+    desc: "Godzilla script.",
+    uuid: "01a03248-69e3-7e7c-a225-316ac2eff633"
+  },
+  {
+    id: "kenji-funny",
+    name: "Kenji funny",
+    categories: ["fun", "cursed"],
+    author: "Banaanae",
+    desc: "Funny Kenji mechanics.",
+    uuid: "01a02e05-9418-75be-b8d7-40852a354eef"
+  },
+  {
+    id: "banaanae-script-13",
+    name: "New Script 13",
+    categories: ["fun"],
+    author: "Banaanae",
+    desc: "Custom script by Banaanae.",
+    uuid: "01a02e0a-7a0b-702a-93df-86d4fa012e4e"
+  },
+  {
+    id: "boss-minion-st",
+    name: "BossMinionST",
+    categories: ["robots"],
+    author: "Banaanae",
+    desc: "Boss Minion spawner / controller.",
+    uuid: "01a02e04-1ced-71f3-ad9c-929beae11ba1"
+  },
+  {
+    id: "megaboss-bear-nita",
+    name: "MegaBossBearWithNitaCustom",
+    categories: ["robots", "cursed"],
+    author: "Banaanae",
+    desc: "Custom Mega Boss Bear with Nita setup.",
+    uuid: "01a02dfd-cf7f-7988-87d8-f5f2f67b228e"
+  },
+  {
+    id: "mega-nita",
+    name: "mega nita",
+    categories: ["fun", "cursed"],
+    author: "Banaanae",
+    desc: "Mega Nita modification.",
+    uuid: "01a02df8-21be-77b6-8360-4bd6e0005716"
+  },
+  {
+    id: "spawn-lightyear",
+    name: "Spawn lightyear",
+    categories: ["fun"],
+    author: "Banaanae",
+    desc: "Spawns Lightyear entity.",
+    uuid: "01a02de8-0bb6-7fd5-b965-bf215fe20a0a"
+  },
+  {
+    id: "point-banaanae",
+    name: "point",
+    categories: ["minigame", "fun"],
+    author: "Banaanae",
+    desc: "Point / score mechanic.",
+    uuid: "01a02dde-44d7-77a5-a7df-202217bf3cae"
+  },
+  {
+    id: "reviver-banaanae",
+    name: "Reviver",
+    categories: ["fun"],
+    author: "Banaanae",
+    desc: "Revive mechanics script.",
+    uuid: "01a02dd8-052d-7ea9-a2cc-908d4c845b9c"
+  },
+  {
+    id: "test-new-uuid",
+    name: "test new uuid",
+    categories: ["fun"],
+    author: "Banaanae",
+    desc: "UUID test script.",
+    uuid: "01a02dd6-d7ee-75c8-a3b9-d53b6fe1f55e"
+  },
+  {
+    id: "banaanae-test-1",
+    name: "test",
+    categories: ["fun"],
+    author: "Banaanae",
+    desc: "Test script by Banaanae.",
+    uuid: "01a02dcc-1ed7-722a-9224-45ba523c4d4f"
+  },
+  {
+    id: "b2asic-lua",
+    name: "b2asic.lua",
+    categories: ["fun"],
+    author: "Banaanae",
+    desc: "Basic Lua script template / test.",
+    uuid: "01a0293c-dec1-72a9-a8e8-19b99b61fc5b"
+  },
+  {
+    id: "banaanae-script-2",
+    name: "New Script 2",
+    categories: ["fun"],
+    author: "Banaanae",
+    desc: "Custom script by Banaanae.",
+    uuid: "01a0293c-b278-71e3-a000-bbcca402726d"
+  },
+  {
+    id: "banaanae-test-2",
+    name: "test",
+    categories: ["fun"],
+    author: "Banaanae",
+    desc: "Test script by Banaanae.",
+    uuid: "01a0293a-81ae-711d-9c65-30354db4879d"
+  },
+
+  // --- NOWE SKRYPTY: d2rkmean ---
+  {
+    id: "d2rkmean-script-35",
+    name: "New Script 35",
+    categories: ["fun"],
+    author: "d2rkmean",
+    desc: "Custom script by d2rkmean.",
+    uuid: "01a02977-2953-7e27-a7bc-e378902ba13e"
+  },
+
+  // --- NOWE SKRYPTY: Егор ---
+  {
+    id: "roborubka-egor",
+    name: "Роборубка",
+    categories: ["robots", "minigame"],
+    author: "Егор",
+    desc: "Robo Rumble custom game mode.",
+    uuid: "01a03f74-246a-7bbb-96d0-70e0421a5a35"
+  },
+
+  // --- NOWE SKRYPTY: Ьанчик ---
+  {
+    id: "teleport-home-slow-3x",
+    name: "Teleport home slow 3x",
+    categories: ["fun", "cursed"],
+    author: "Ьанчик",
+    desc: "Slowly teleports players home 3x.",
+    uuid: "01a06d26-afc3-7b98-a529-7e1b12168b36"
+  },
+  {
+    id: "teleport-home-fast-3x",
+    name: "Teleport home fast 3x",
+    categories: ["fun", "cursed"],
+    author: "Ьанчик",
+    desc: "Rapidly teleports players home 3x.",
+    uuid: "01a06d22-4968-75bb-b2b3-3b4910d4a521"
+  },
+  {
+    id: "teleport-home",
+    name: "Teleport home",
+    categories: ["fun", "cursed"],
+    author: "Ьанчик",
+    desc: "Teleports player to home / spawn point.",
+    uuid: "01a06d1f-48cd-7d35-91bd-865269b44793"
+  },
+  {
+    id: "pokemon-banchik",
+    name: "POKEMON",
+    categories: ["minigame", "fun"],
+    author: "Ьанчик",
+    desc: "Pokemon themed custom minigame / mode.",
+    uuid: "01a069fa-fafd-7620-a742-69242a2626a9"
   }
 ];
 
