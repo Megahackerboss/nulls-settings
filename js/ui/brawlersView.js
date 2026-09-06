@@ -1,4 +1,5 @@
 import { state } from "../state.js";
+import { t } from "../config/i18n.js";
 import { showToast } from "./modals.js";
 
 export function renderRarityChips() {
@@ -11,7 +12,7 @@ export function renderRarityChips() {
   rarities.forEach(r => {
     const chip = document.createElement("button");
     chip.className = `category-pill ${state.selectedRarityFilter === r ? 'active' : ''}`;
-    chip.textContent = r === "ALL" ? "Wszystkie" : r;
+    chip.textContent = r === "ALL" ? t("allRarities", state.currentLang) : r;
     chip.onclick = () => {
       state.selectedRarityFilter = r;
       renderRarityChips();
@@ -27,7 +28,7 @@ export function renderBrawlersModal() {
   container.innerHTML = "";
 
   if (state.brawlersApiData.length === 0) {
-    container.innerHTML = `<div class="loading-state">Brak danych postaci lub trwa ładowanie...</div>`;
+    container.innerHTML = `<div class="loading-state">${t("loadingBrawlers", state.currentLang)}</div>`;
     return;
   }
 
@@ -47,6 +48,11 @@ export function renderBrawlersModal() {
     if (sortType === "id") return a.id - b.id;
     return 0;
   });
+
+  if (filtered.length === 0) {
+    container.innerHTML = `<div class="loading-state">${t("noBrawlersFound", state.currentLang)}</div>`;
+    return;
+  }
 
   filtered.forEach(brawler => {
     const isBanned = state.bannedBrawlers.includes(brawler.id);
@@ -84,7 +90,7 @@ export function invertBannedBrawlers() {
   const allIds = state.brawlersApiData.map(b => b.id);
   state.bannedBrawlers = allIds.filter(id => !state.bannedBrawlers.includes(id));
   renderBrawlersModal();
-  showToast("Odwrócono zaznaczenie zadymiarzy!");
+  showToast(t("invertedBrawlersToast", state.currentLang));
 }
 
 export function banVisibleBrawlers() {

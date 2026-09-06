@@ -1,14 +1,13 @@
 import { DEFAULT_SCRIPTS, SCRIPT_CATEGORIES } from "../config/scripts.js";
 import { scriptClient } from "../api/scriptClient.js";
+import { state } from "../state.js";
+import { t } from "../config/i18n.js";
 import { copyToClipboard } from "../utils/clipboard.js";
-import { showToast } from "./modals.js";
+import { showToast, openModal } from "./modals.js";
 
 let selectedCategories = new Set(["all"]);
 let searchQuery = "";
 
-/**
- * Otwiera link nullsbrawl:// w przeglądarce i WebView
- */
 function openNullsLink(link) {
   window.location.href = link;
   const fallbackA = document.createElement("a");
@@ -19,9 +18,6 @@ function openNullsLink(link) {
   document.body.removeChild(fallbackA);
 }
 
-/**
- * Pobiera aktywny link z backendu dla wskazanego skryptu / UUID
- */
 async function resolveScriptLink(scriptOrUuid) {
   if (typeof scriptOrUuid === "string") {
     const res = await scriptClient.getLink(scriptOrUuid);
@@ -37,7 +33,36 @@ async function resolveScriptLink(scriptOrUuid) {
     return scriptOrUuid.link;
   }
 
-  throw new Error("Brak zdefiniowanego UUID lub linku skryptu.");
+  throw new Error("Missing script UUID or link.");
+}
+
+function openScriptInIframe(script) {
+  const uuid = script.uuid || (script.link ? script.link.split("script:")[1] : "");
+  if (!uuid) {
+    alert("This script has no valid UUID!");
+    return;
+  }
+
+  const iframeUrl = `https://scripting.donutquine.dev/scripts/${uuid}`;
+  const iframe = document.getElementById("scriptIframeElement");
+  const title = document.getElementById("scriptIframeTitle");
+  const extLink = document.getElementById("scriptIframeExternalLink");
+
+  if (title) title.textContent = script.name;
+  if (extLink) extLink.href = iframeUrl;
+  if (iframe) iframe.src = iframeUrl;
+
+  openModal("scriptIframeModal");
+}
+
+function toggleScriptFavorite(scriptId) {
+  if (state.scriptFavorites.includes(scriptId)) {
+    state.scriptFavorites = state.scriptFavorites.filter(id => id !== scriptId);
+  } else {
+    state.scriptFavorites.push(scriptId);
+  }
+  state.saveScriptFavorites();
+  renderScriptsList();
 }
 
 function handleCategoryClick(catId) {
@@ -95,8 +120,14 @@ export function renderScriptsList() {
     return matchesCat && matchesQuery;
   });
 
+  filtered.sort((a, b) => {
+    const aFav = state.scriptFavorites.includes(a.id) ? 1 : 0;
+    const bFav = state.scriptFavorites.includes(b.id) ? 1 : 0;
+    return bFav - aFav;
+  });
+
   if (filtered.length === 0) {
-    container.innerHTML = `<div class="loading-state">Nie znaleziono skryptów pasujących do filtrów.</div>`;
+    container.innerHTML = `<div class="loading-state">${t("noScriptsFound", state.currentLang)}</div>`;
     return;
   }
 
@@ -104,57 +135,74 @@ export function renderScriptsList() {
     const card = document.createElement("div");
     card.className = "script-card";
 
+    const isFav = state.scriptFavorites.includes(script.id);
     const scriptCats = Array.isArray(script.categories) ? script.categories : [script.category];
     const tagsHtml = scriptCats
       .map(cat => `<span class="script-tag tag-${cat}">${cat.toUpperCase()}</span>`)
       .join("");
 
+    const actionText = state.appSettings.useScriptIframe 
+      ? t("openWebPage", state.currentLang) 
+      : t("launchInGame", state.currentLang);
+
     card.innerHTML = `
       <div class="script-card-header">
-        <div class="script-meta-tags">${tagsHtml}</div>
+        <div class="script-meta-left">
+          <button class="fav-btn script-fav-btn ${isFav ? 'active' : ''}" title="Favorite">★</button>
+          <div class="script-meta-tags">${tagsHtml}</div>
+        </div>
         <span class="script-author">👤 ${script.author || "Community"}</span>
       </div>
       <h3 class="script-title">${script.name}</h3>
       <p class="script-desc">${script.desc}</p>
-      ${script.uuid ? `<div class="script-uuid-tag">UUID: ${script.uuid.substring(0, 13)}...</div>` : ''}
+      ${script.uuid ? `<div class="script-uuid-tag">UUID: ${script.uuid.substring(0, 8)}...</div>` : ''}
       <div class="script-actions">
-        <button class="btn-script-launch">⚡ LAUNCH IN GAME</button>
-        <button class="tool-btn btn-script-copy" title="Kopiuj link">📋</button>
+        <button class="btn-script-launch">⚡ ${actionText}</button>
+        <button class="tool-btn btn-script-copy" title="${t("copyLinkTitle", state.currentLang)}">📋</button>
       </div>
     `;
+
+    card.querySelector(".script-fav-btn").onclick = (e) => {
+      e.stopPropagation();
+      toggleScriptFavorite(script.id);
+    };
 
     const launchBtn = card.querySelector(".btn-script-launch");
     const copyBtn = card.querySelector(".btn-script-copy");
 
-    // Kliknięcie LAUNCH IN GAME
     launchBtn.onclick = async (e) => {
       e.stopPropagation();
+
+      if (state.appSettings.useScriptIframe) {
+        openScriptInIframe(script);
+        return;
+      }
+
       const originalText = launchBtn.textContent;
       launchBtn.disabled = true;
-      launchBtn.textContent = "⏳ GENEROWANIE...";
+      launchBtn.textContent = `⏳ ${t("generatingLink", state.currentLang)}`;
 
       try {
         const link = await resolveScriptLink(script);
         openNullsLink(link);
-        showToast("Uruchamianie skryptu w grze...");
+        showToast(t("scriptLaunching", state.currentLang));
       } catch (err) {
-        alert(`Błąd generowania linku: ${err.message}`);
+        alert(`Error: ${err.message}`);
       } finally {
         launchBtn.disabled = false;
         launchBtn.textContent = originalText;
       }
     };
 
-    // Kliknięcie Kopiuj Link
     copyBtn.onclick = async (e) => {
       e.stopPropagation();
       copyBtn.textContent = "⏳";
       try {
         const link = await resolveScriptLink(script);
         await copyToClipboard(link);
-        showToast("Aktywny link skryptu skopiowany!");
+        showToast(t("scriptLinkCopied", state.currentLang));
       } catch (err) {
-        alert(`Błąd: ${err.message}`);
+        alert(`Error: ${err.message}`);
       } finally {
         copyBtn.textContent = "📋";
       }
@@ -164,68 +212,12 @@ export function renderScriptsList() {
   });
 }
 
-/**
- * Inicjalizacja widoku i formularza ręcznego UUID
- */
 export function initScriptsView() {
   const searchInput = document.getElementById("scriptSearchInput");
   if (searchInput) {
     searchInput.oninput = (e) => {
       searchQuery = e.target.value;
       renderScriptsList();
-    };
-  }
-
-  // Obsługa pola ręcznego wpisywania UUID
-  const manualUuidInput = document.getElementById("manualScriptUuidInput");
-  const manualLaunchBtn = document.getElementById("manualScriptLaunchBtn");
-  const manualCopyBtn = document.getElementById("manualScriptCopyBtn");
-
-  if (manualLaunchBtn) {
-    manualLaunchBtn.onclick = async () => {
-      const uuid = (manualUuidInput?.value || "").trim();
-      if (!uuid) {
-        alert("Wpisz UUID skryptu!");
-        return;
-      }
-
-      manualLaunchBtn.disabled = true;
-      manualLaunchBtn.textContent = "⏳ Generowanie...";
-
-      try {
-        const link = await resolveScriptLink(uuid);
-        openNullsLink(link);
-        showToast("Uruchamianie skryptu z UUID...");
-      } catch (err) {
-        alert(`Błąd: ${err.message}`);
-      } finally {
-        manualLaunchBtn.disabled = false;
-        manualLaunchBtn.textContent = "🚀 Uruchom w grze";
-      }
-    };
-  }
-
-  if (manualCopyBtn) {
-    manualCopyBtn.onclick = async () => {
-      const uuid = (manualUuidInput?.value || "").trim();
-      if (!uuid) {
-        alert("Wpisz UUID skryptu!");
-        return;
-      }
-
-      manualCopyBtn.disabled = true;
-      manualCopyBtn.textContent = "⏳ Kopiowanie...";
-
-      try {
-        const link = await resolveScriptLink(uuid);
-        await copyToClipboard(link);
-        showToast("Skopiowano wygenerowany link do gry!");
-      } catch (err) {
-        alert(`Błąd: ${err.message}`);
-      } finally {
-        manualCopyBtn.disabled = false;
-        manualCopyBtn.textContent = "📋 Kopiuj link";
-      }
     };
   }
 

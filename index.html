@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pl" data-theme="dark">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
@@ -11,38 +11,41 @@
 </head>
 <body>
 
-  <div id="toast" class="toast">Skopiowano link do gry!</div>
+  <div id="toast" class="toast">Link copied to clipboard!</div>
 
   <div class="app-container">
-    <!-- Header Bar -->
     <header class="header-bar">
       <div class="app-title-group">
         <h1 data-i18n="appTitle">Null's Battle Room</h1>
-        <p data-i18n="appSubtitle">Dostosuj zaawansowane parametry bitwy i generuj link pokoju</p>
+        <p data-i18n="appSubtitle">Customize advanced friendly battle parameters and generate room link</p>
       </div>
       <div class="quick-tools">
-        <button class="tool-btn" id="langToggleBtn" title="Language">🌐 <span id="currentLang">PL</span></button>
+        <button class="tool-btn" id="langModalOpenBtn" title="Select Language">
+          <span id="currentLangFlag">🇬🇧</span> <span id="currentLangCode">EN</span>
+        </button>
         <button class="tool-btn" id="themeToggleBtn" title="Theme">🌙</button>
         <button class="tool-btn" id="openSettingsModalBtn" title="Settings">⚙️</button>
       </div>
     </header>
 
-    <!-- Navigation Tabs (Przełącznik Zakładek) -->
-    <nav class="main-tab-nav">
-      <button class="tab-btn active" id="tabBtnConfig">⚙️ Parametry Pokoju</button>
-      <button class="tab-btn" id="tabBtnScripts">📜 Skrypty Lua</button>
+    <!-- Navigation Tabs (Dynamiczne przełączanie zakładek) -->
+    <nav class="main-tab-nav" id="mainTabNavigation">
+      <button class="tab-btn active" id="tabBtnConfig" data-tab="config" data-i18n="tabConfig">⚙️ Room Parameters</button>
+      <button class="tab-btn" id="tabBtnScripts" data-tab="scripts" data-i18n="tabScripts">📜 Lua Scripts</button>
+      <button class="tab-btn" id="tabBtnMaps" data-tab="maps" data-i18n="tabMaps" style="display: none;">🗺️ Map List (.JSON)</button>
+      <button class="tab-btn" id="tabBtnDev" data-tab="dev" data-i18n="tabDev" style="display: none;">🛠️ Dev / Beta Bridge</button>
     </nav>
 
-    <!-- VIEW 1: Battle Room Configurator -->
+    <!-- VIEW 1: Configurator -->
     <div id="configuratorView" class="tab-content active">
       <div class="profile-bar">
         <div class="profile-info">
-          <span data-i18n="profile">Profil:</span>
-          <span class="badge" id="currentProfileName">Domyślny</span>
+          <span data-i18n="profile">Profile:</span>
+          <span class="badge" id="currentProfileName">Default</span>
         </div>
         <div class="profile-actions">
-          <button class="tool-btn" id="openProfilesModalBtn" data-i18n="manageProfiles">Profile</button>
-          <button class="tool-btn" id="resetCurrentBtn" title="Przywróć domyślne">↺</button>
+          <button class="tool-btn" id="openProfilesModalBtn" data-i18n="manageProfiles">Profiles</button>
+          <button class="tool-btn" id="resetCurrentBtn" data-i18n-title="resetBtnTitle" title="Reset to default">↺</button>
         </div>
       </div>
       <div id="sectionsContainer"></div>
@@ -50,66 +53,101 @@
 
     <!-- VIEW 2: Lua Scripts Library -->
     <div id="scriptsView" class="tab-content">
-      
-      <!-- Panel ręcznego wpisania UUID -->
-      <div class="custom-uuid-card">
-        <div class="custom-uuid-header">
-          <span class="custom-uuid-icon">⚡</span>
-          <div>
-            <h3 style="font-family: var(--font-display); font-size: 1.05rem;">Uruchom własny skrypt przez UUID</h3>
-            <p style="font-size: 0.78rem; color: var(--text-muted);">Wklej UUID skryptu ze strony donutquine.dev</p>
-          </div>
-        </div>
-        <div class="custom-uuid-body">
-          <input 
-            type="text" 
-            id="manualScriptUuidInput" 
-            class="brawler-search-input" 
-            placeholder="np. 01a03404-3e5e-73d2-a86e-c46d7df19553" 
-          />
-          <div class="custom-uuid-actions">
-            <button class="btn-apply flex-center" style="padding: 10px; font-size: 0.92rem;" id="manualScriptLaunchBtn">
-              🚀 Uruchom w grze
-            </button>
-            <button class="tool-btn flex-center" style="padding: 10px;" id="manualScriptCopyBtn">
-              📋 Kopiuj link
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Filtry i szukajka skryptów -->
       <div class="brawler-toolbar scripts-toolbar">
         <div class="toolbar-search-row">
           <div class="search-input-wrap">
             <span class="search-icon">🔍</span>
-            <input type="text" id="scriptSearchInput" class="brawler-search-input" placeholder="Szukaj w gotowych skryptach..." />
+            <input type="text" id="scriptSearchInput" class="brawler-search-input" data-i18n-placeholder="scriptSearchPlaceholder" placeholder="Search Lua scripts..." />
           </div>
         </div>
         <div class="category-pills-container" id="scriptCategoryChips"></div>
       </div>
-      
       <div class="scripts-grid" id="scriptsListContainer"></div>
     </div>
 
-  <!-- Bottom Floating Bar (Dla parametrów bitwy) -->
+    <!-- VIEW 3: Map List (.JSON) -->
+    <div id="mapsView" class="tab-content">
+      <div class="brawler-toolbar scripts-toolbar">
+        <div class="toolbar-search-row">
+          <div class="search-input-wrap">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="mapSearchInput" class="brawler-search-input" data-i18n-placeholder="mapSearchPlaceholder" placeholder="Search JSON maps..." />
+          </div>
+        </div>
+        <div class="category-pills-container" id="mapCategoryChips"></div>
+      </div>
+      <div class="scripts-grid" id="mapsListContainer"></div>
+    </div>
+
+    <!-- VIEW 4: Developer & Beta Bridge -->
+    <div id="devView" class="tab-content">
+      <div class="dev-panel-container">
+        <div class="dev-card">
+          <div class="dev-card-header">
+            <h3>⚡ Status Android Bridge APK</h3>
+            <button class="tool-btn" id="devRefreshStatusBtn">🔄 Odśwież</button>
+          </div>
+          <div class="dev-badges-row">
+            <span id="devBridgeStatusBadge" class="dev-badge badge-offline">🔴 ROZŁĄCZONO</span>
+            <span id="devRootStatusBadge" class="dev-badge badge-noroot">🛡️ ROOT: ?</span>
+          </div>
+          <p id="devStatusInfo" class="dev-text-muted">Łączenie z demonem http://127.0.0.1:8888...</p>
+        </div>
+
+        <div class="dev-card">
+          <h3>🎮 Szybkie Sterowanie Grą & Modami</h3>
+          <div class="param-row" style="margin-top: 10px;">
+            <span class="param-label">TID_PARTY_MODE_TITLE (Mod włączony)</span>
+            <input type="checkbox" id="devPartyModSwitch" class="custom-checkbox" />
+          </div>
+          <div style="margin-top: 12px; display: flex; gap: 8px;">
+            <button class="btn-apply flex-center" id="devRestartGameBtn" style="padding: 10px; font-size: 0.9rem;">
+              🚀 Restartuj Null's Brawl (Root / Monkey)
+            </button>
+          </div>
+        </div>
+
+        <div class="dev-card">
+          <h3>📝 Bezpośredni Inżektor content.json</h3>
+          <p class="dev-text-muted">Wklej dowolny JSON, który ma zostać natychmiast zapisany na urządzeniu w folderze modyfikacji:</p>
+          <textarea id="devRawJsonInput" class="dev-textarea" placeholder='{"@title": "test", ...}'></textarea>
+          <button class="btn-apply" id="devInjectRawJsonBtn" style="margin-top: 10px; padding: 10px; font-size: 0.9rem;">
+            💾 Zapisz do content.json w APK
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Floating Bar -->
   <div class="bottom-bar" id="bottomActionRoomBar">
     <div class="bottom-bar-inner">
       <button class="btn-apply" id="applyGameBtn">
-        <span>⚡</span> <span data-i18n="applyInGame">URUCHOM W GRZE</span>
+        <span>⚡</span> <span data-i18n="applyInGame">APPLY IN THE GAME</span>
       </button>
       <button class="btn-banned" id="bannedModalOpenBtn">
-        <span data-i18n="bannedBrawlers">ZABLOKOWANI BRAWLERZY</span> (<span id="bannedCount">0</span>)
+        <span data-i18n="bannedBrawlers">DISALLOWED BRAWLERS</span> (<span id="bannedCount">0</span>)
       </button>
     </div>
   </div>
 
   <!-- Modals -->
-  <!-- Numpad Modal -->
+  <div class="modal-backdrop" id="languageModal">
+    <div class="modal-box modal-box-xs">
+      <div class="modal-header">
+        <h3 data-i18n="languageModalTitle">Select Language</h3>
+        <button class="modal-close" data-close="languageModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="language-selection-list" id="languageSelectionList"></div>
+      </div>
+    </div>
+  </div>
+
   <div class="modal-backdrop" id="numpadModal">
     <div class="modal-box modal-box-sm">
       <div class="modal-header">
-        <h3 id="numpadTitle">Wprowadź wartość</h3>
+        <h3 id="numpadTitle" data-i18n="numpadTitle">Enter Value</h3>
         <button class="modal-close" data-close="numpadModal">&times;</button>
       </div>
       <div class="modal-body">
@@ -133,16 +171,15 @@
           <button class="tool-btn flex-center" id="numpadDefBtn" data-i18n="defVal">DEFAULT</button>
           <button class="tool-btn flex-center" id="numpadMaxBtn" data-i18n="maxVal">MAX</button>
         </div>
-        <button class="btn-apply btn-numpad-submit" id="numpadSubmitBtn" data-i18n="confirm">Zatwierdź</button>
+        <button class="btn-apply btn-numpad-submit" id="numpadSubmitBtn" data-i18n="confirm">Confirm</button>
       </div>
     </div>
   </div>
 
-  <!-- Brawlers Ban Modal -->
   <div class="modal-backdrop" id="brawlersModal">
     <div class="modal-box modal-box-lg">
       <div class="modal-header">
-        <h3 data-i18n="bannedModalTitle">Zablokuj Zadymiarzy</h3>
+        <h3 data-i18n="bannedModalTitle">Disallow Brawlers</h3>
         <button class="modal-close" data-close="brawlersModal">&times;</button>
       </div>
       <div class="modal-body">
@@ -150,90 +187,116 @@
           <div class="toolbar-search-row">
             <div class="search-input-wrap">
               <span class="search-icon">🔍</span>
-              <input type="text" id="brawlerSearchInput" class="brawler-search-input" placeholder="Szukaj zadymiarza..." />
+              <input type="text" id="brawlerSearchInput" class="brawler-search-input" data-i18n-placeholder="brawlerSearchPlaceholder" placeholder="Search brawler..." />
             </div>
             <select id="brawlerSortSelect" class="brawler-sort-select">
-              <option value="name_asc">Nazwa: A-Z</option>
-              <option value="name_desc">Nazwa: Z-A</option>
-              <option value="rarity">Rzadkość</option>
-              <option value="id">ID</option>
+              <option value="name_asc" data-i18n="sortNameAsc">Name: A-Z</option>
+              <option value="name_desc" data-i18n="sortNameDesc">Name: Z-A</option>
+              <option value="rarity" data-i18n="sortRarity">Rarity</option>
+              <option value="id" data-i18n="sortId">ID</option>
             </select>
           </div>
 
           <div class="brawler-actions-bar">
-            <button class="action-btn highlight" id="btnInvertBans">⇄ Odwróć wybór</button>
-            <button class="action-btn" id="btnBanAll">Zablokuj widocznych</button>
-            <button class="action-btn" id="btnUnbanAll">Odblokuj widocznych</button>
+            <button class="action-btn highlight" id="btnInvertBans" data-i18n="btnInvertBans">⇄ Invert Selection</button>
+            <button class="action-btn" id="btnBanAll" data-i18n="btnBanVisible">Disallow visible</button>
+            <button class="action-btn" id="btnUnbanAll" data-i18n="btnUnbanVisible">Allow visible</button>
           </div>
 
           <div class="category-pills-container" id="rarityChips"></div>
         </div>
 
         <div class="brawlers-list" id="brawlersList">
-          <div class="loading-state">Ładowanie postaci z BrawlAPI...</div>
+          <div class="loading-state" data-i18n="loadingBrawlers">Loading brawlers from BrawlAPI...</div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Profiles Modal -->
   <div class="modal-backdrop" id="profilesModal">
     <div class="modal-box">
       <div class="modal-header">
-        <h3 data-i18n="profileManager">Profile i Presety</h3>
+        <h3 data-i18n="profileManager">Profile Manager</h3>
         <button class="modal-close" data-close="profilesModal">&times;</button>
       </div>
       <div class="modal-body">
         <div class="save-profile-input-group">
-          <input type="text" id="newProfileName" class="modal-input" placeholder="Nazwa nowego profilu..." />
-          <button class="tool-btn" id="saveNewProfileBtn" data-i18n="save">Zapisz</button>
+          <input type="text" id="newProfileName" class="modal-input" data-i18n-placeholder="newProfilePlaceholder" placeholder="New profile name..." />
+          <button class="tool-btn" id="saveNewProfileBtn" data-i18n="save">Save</button>
         </div>
-        <h4 class="modal-section-subtitle" data-i18n="savedProfiles">Twoje profile:</h4>
+        <h4 class="modal-section-subtitle" data-i18n="savedProfiles">Your saved profiles:</h4>
         <div id="customProfilesList" class="profiles-list-scroll"></div>
         
-        <h4 class="modal-section-subtitle" data-i18n="defaultPresets">Domyślne szablony:</h4>
+        <h4 class="modal-section-subtitle" data-i18n="defaultPresets">Built-in templates:</h4>
         <div id="defaultPresetsList" class="profiles-list-scroll"></div>
 
-        <h4 class="modal-section-subtitle">Import i Eksport:</h4>
+        <h4 class="modal-section-subtitle" data-i18n="importExportTitle">Import & Export Configuration:</h4>
         <div class="export-actions-grid">
           <div class="dual-btn-group">
-            <button class="tool-btn flex-center" id="exportBase64Btn">Kopiuj kod Base64</button>
-            <button class="tool-btn flex-center" id="importBase64Btn">Wklej kod Base64</button>
+            <button class="tool-btn flex-center" id="exportBase64Btn" data-i18n="copyBase64">Copy Base64</button>
+            <button class="tool-btn flex-center" id="importBase64Btn" data-i18n="pasteBase64">Paste Base64</button>
           </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Settings Modal -->
+  <!-- MODAL: Settings -->
   <div class="modal-backdrop" id="appSettingsModal">
     <div class="modal-box modal-box-xs">
       <div class="modal-header">
-        <h3 data-i18n="viewSettings">Ustawienia Widoku</h3>
+        <h3 data-i18n="viewSettings">UI & Experimental Settings</h3>
         <button class="modal-close" data-close="appSettingsModal">&times;</button>
       </div>
       <div class="modal-body">
         <label class="param-row toggle-row">
-          <span class="param-label" data-i18n="showSliders">Pokaż suwaki</span>
+          <span class="param-label" data-i18n="showSliders">Show sliders alongside controls</span>
           <input type="checkbox" id="toggleSlidersCheck" class="custom-checkbox" />
         </label>
         <label class="param-row toggle-row">
-          <span class="param-label" data-i18n="sortFavorites">Przypnij ulubione na górze</span>
+          <span class="param-label" data-i18n="sortFavorites">Pin favorites to top</span>
           <input type="checkbox" id="sortFavsCheck" class="custom-checkbox" />
         </label>
         <label class="param-row toggle-row">
-          <span class="param-label" data-i18n="showFavStars">Pokaż gwiazdki ulubionych</span>
+          <span class="param-label" data-i18n="showFavStars">Show favorite star icons</span>
           <input type="checkbox" id="showFavStarsCheck" class="custom-checkbox" />
+        </label>
+        <label class="param-row toggle-row">
+          <span class="param-label" data-i18n="useScriptIframe">Open scripts via web page (iframe)</span>
+          <input type="checkbox" id="toggleUseIframeCheck" class="custom-checkbox" />
+        </label>
+        <!-- NOWE OPCJE EKSPERYMENTALNE -->
+        <label class="param-row toggle-row" style="border-top: 1px solid var(--input-border); padding-top: 12px; margin-top: 4px;">
+          <span class="param-label" data-i18n="showMapsTab">Pokaż zakładkę Mapy (.JSON)</span>
+          <input type="checkbox" id="toggleShowMapsCheck" class="custom-checkbox" />
+        </label>
+        <label class="param-row toggle-row">
+          <span class="param-label" data-i18n="showDevTab">Pokaż zakładkę Developerską / Beta Bridge</span>
+          <input type="checkbox" id="toggleShowDevCheck" class="custom-checkbox" />
         </label>
       </div>
     </div>
   </div>
 
-  <!-- Info Modal -->
+  <div class="modal-backdrop" id="scriptIframeModal">
+    <div class="modal-box modal-box-iframe">
+      <div class="modal-header">
+        <h3 id="scriptIframeTitle">Lua Script</h3>
+        <div style="display: flex; gap: 8px; align-items: center;">
+          <a id="scriptIframeExternalLink" href="#" target="_blank" class="tool-btn" style="padding: 4px 8px;" title="Open in new tab">↗️</a>
+          <button class="modal-close" data-close="scriptIframeModal">&times;</button>
+        </div>
+      </div>
+      <div class="modal-body" style="padding: 0; height: 75vh;">
+        <iframe id="scriptIframeElement" src="about:blank" style="width: 100%; height: 100%; border: none; border-radius: 0 0 20px 20px;"></iframe>
+      </div>
+    </div>
+  </div>
+
   <div class="modal-backdrop" id="infoModal">
     <div class="modal-box modal-box-xs">
       <div class="modal-header">
-        <h3 id="infoModalTitle">Opis</h3>
+        <h3 id="infoModalTitle">Description</h3>
         <button class="modal-close" data-close="infoModal">&times;</button>
       </div>
       <div class="modal-body">
